@@ -6,40 +6,44 @@
   <title>Sistem Input Penilaian LKBB Paskaraksa Vol 4 — Rekap Andalan</title>
   <style>
     :root {
-      --navy-950: #070d19;
-      --navy-900: #0b1324;
-      --navy-850: #0f1b33;
-      --navy-800: #162647;
-      --blue-700: #1d4ed8;
-      --blue-600: #2563eb;
-      --blue-500: #3b82f6;
-      --blue-400: #60a5fa;
-      --blue-100: #dbeafe;
-      --blue-50:  #eff6ff;
+      /* Palet Warna Referensi Gambar 4: Deep Navy, Steel-Royal Blue & Crisp Ice-White */
+      --navy-950: #111927;
+      --navy-900: #182232;
+      --navy-850: #1f2d42;
+      --navy-800: #263852;
+      --steel-800: #16427a;
+      --steel-700: #1e56a0;
+      --steel-600: #2b6cb0;
+      --steel-500: #3b7cc4;
+      --steel-400: #63a0e0;
+      --ice-200:   #cbd9ea;
+      --ice-100:   #e4edf7;
+      --ice-50:    #f2f6fb;
+
       --emerald-500: #10b981;
       --emerald-400: #34d399;
-      --amber-400: #fbbf24;
-      --slate-50: #f8fafc;
-      --slate-100:#f1f5f9;
-      --slate-200:#e2e8f0;
-      --slate-300:#cbd5e1;
-      --slate-400:#94a3b8;
-      --slate-500:#64748b;
-      --slate-700:#334155;
-      --slate-800:#1e293b;
-      --slate-900:#0f172a;
+      --amber-400:   #fbbf24;
+      --slate-50:    #f8fafc;
+      --slate-100:   #f1f5f9;
+      --slate-200:   #e2e8f0;
+      --slate-300:   #cbd5e1;
+      --slate-400:   #94a3b8;
+      --slate-500:   #64748b;
+      --slate-700:   #334155;
+      --slate-800:   #1e293b;
+      --slate-900:   #0f172a;
 
-      /* Zona Warna Rubrik Rekap Andalan */
-      --k-bg: #fef2f2;
-      --k-hd: #dc2626;
-      --c-bg: #fefce8;
-      --c-hd: #d97706;
-      --b-bg: #f0fdf4;
-      --b-hd: #16a34a;
-      --sb-bg:#eff6ff;
-      --sb-hd:#1d4ed8;
-      --z-bg: #f8fafc;
-      --z-hd: #475569;
+      /* Zona Warna Rubrik */
+      --k-bg:  #fef2f2;
+      --k-hd:  #dc2626;
+      --c-bg:  #fefce8;
+      --c-hd:  #d97706;
+      --b-bg:  #f0fdf4;
+      --b-hd:  #16a34a;
+      --sb-bg: #eff6ff;
+      --sb-hd: #1e56a0;
+      --z-bg:  #f8fafc;
+      --z-hd:  #475569;
     }
 
     * { box-sizing: border-box; }
@@ -48,7 +52,7 @@
       padding: 0;
       height: 100%;
       font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--slate-100);
+      background: var(--ice-50);
       color: var(--slate-900);
       font-variant-numeric: tabular-nums;
     }
@@ -60,47 +64,59 @@
       overflow: hidden;
     }
 
-    /* ================= TOP HEADER (PERSIS GAMBAR 1) ================= */
+    /* ================= HEADER TERPADU & RAMPING ================= */
     .topbar {
       background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
       color: #fff;
-      padding: 10px 18px 0 18px;
-      border-bottom: 1px solid #1e293b;
+      padding: 8px 16px 0 16px;
+      border-bottom: 1px solid var(--navy-800);
       flex-shrink: 0;
     }
 
-    /* Baris 1: Brand Inline + Pill Switcher Tingkat, Ganjil/Genap, Status */
-    .topbar-row1 {
+    /* Satu Unified Card menggabungkan Gambar 1, 2, dan 3 */
+    .unified-header-card {
+      background: linear-gradient(135deg, rgba(31, 45, 66, 0.94) 0%, rgba(24, 34, 50, 0.96) 100%);
+      border: 1px solid rgba(99, 160, 224, 0.24);
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 14px rgba(8, 13, 23, 0.35);
+    }
+
+    /* Baris Atas Card: Brand + Switcher Tingkat & Ganjil/Genap + Status Sheet (Gambar 2) */
+    .card-top-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--blue-500);
-      box-shadow: 0 0 10px var(--blue-500);
+      background: var(--steel-400);
+      box-shadow: 0 0 8px var(--steel-400);
       flex-shrink: 0;
     }
     .brand-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.35px;
       color: #ffffff;
     }
     .brand-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--slate-400);
     }
@@ -109,62 +125,58 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .seg-group {
       display: inline-flex;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 999px;
-      padding: 3px;
+      padding: 2px;
     }
     .seg-btn {
       border: none;
       background: transparent;
-      color: #e2e8f0;
-      font-size: 11px;
+      color: #cbd5e1;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 5px 14px;
+      padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.12s, color 0.12s;
     }
-    .seg-btn:hover {
-      color: #fff;
-    }
+    .seg-btn:hover { color: #fff; }
     .seg-btn.active {
-      background: var(--blue-600);
+      background: linear-gradient(180deg, var(--steel-600) 0%, var(--steel-700) 100%);
       color: #fff;
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
     }
 
     .api-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: rgba(6, 78, 59, 0.42);
       border: 1px solid rgba(16, 185, 129, 0.38);
       color: var(--emerald-400);
       border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 11px;
+      padding: 4px 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.12s, border-color 0.12s;
+      transition: background 0.12s;
     }
-    .api-pill:hover {
-      background: rgba(6, 78, 59, 0.65);
-    }
+    .api-pill:hover { background: rgba(6, 78, 59, 0.65); }
     .api-pill.local-mode {
       background: rgba(245, 158, 11, 0.14);
       border-color: rgba(245, 158, 11, 0.38);
       color: #fcd34d;
     }
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: var(--emerald-500);
       box-shadow: 0 0 6px var(--emerald-500);
@@ -175,89 +187,84 @@
       box-shadow: 0 0 6px #f59e0b;
     }
 
-    /* Baris 2: Kartu Hero Peserta Aktif + Kotak Waktu Tampil */
-    .participant-card {
-      background: linear-gradient(90deg, rgba(16, 33, 71, 0.92) 0%, rgba(13, 27, 58, 0.92) 100%);
-      border: 1px solid rgba(59, 130, 246, 0.26);
-      border-radius: 14px;
-      padding: 11px 16px;
-      margin-bottom: 10px;
+    /* Baris Utama Card: Peserta Aktif (Kiri) + Filter & Navigasi (Tengah) + Waktu Tampil (Kanan) */
+    .card-main-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
     }
 
     .team-hero-left {
       display: flex;
       align-items: center;
-      gap: 14px;
-      min-width: 260px;
+      gap: 10px;
+      min-width: 240px;
     }
 
     .urut-box {
-      width: 54px;
-      height: 56px;
-      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      width: 44px;
+      height: 46px;
+      background: linear-gradient(180deg, var(--steel-500) 0%, var(--steel-700) 100%);
       color: #fff;
-      border-radius: 12px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.42);
+      box-shadow: 0 3px 8px rgba(30, 86, 160, 0.45);
     }
     .urut-box small {
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 800;
       letter-spacing: 0.6px;
       opacity: 0.9;
     }
     .urut-box strong {
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 900;
       line-height: 1.05;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .team-hero-top {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .hero-eyebrow {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      color: var(--blue-400);
+      color: var(--steel-400);
       text-transform: uppercase;
     }
     .hero-cat-pill {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #e2e8f0;
       border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 10px;
+      padding: 1px 8px;
+      font-size: 9.5px;
       font-weight: 700;
     }
     .team-info-title {
-      font-size: 21px;
+      font-size: 16.5px;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 0.2px;
-      line-height: 1.18;
-      margin: 3px 0 4px 0;
+      line-height: 1.15;
+      margin: 2px 0;
     }
     .team-info-meta {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 11px;
+      gap: 6px;
+      font-size: 10.5px;
       color: #cbd5e1;
       font-weight: 600;
     }
@@ -268,182 +275,179 @@
     .rekap-status-val.complete {
       color: #4ade80;
     }
-    .meta-sep {
-      color: rgba(255, 255, 255, 0.22);
-    }
+    .meta-sep { color: rgba(255, 255, 255, 0.22); }
     .kbd-hint {
       color: var(--slate-400);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
     .kbd-chip {
       display: inline-block;
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 5px;
-      padding: 1px 6px;
-      font-size: 10px;
+      border-radius: 4px;
+      padding: 0 5px;
+      font-size: 9.5px;
       font-weight: 700;
       color: #e2e8f0;
-      font-family: inherit;
     }
 
-    /* Kotak Waktu Tampil (Kanan Kartu Hero) */
-    .waktu-card {
-      background: rgba(7, 13, 25, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 8px 12px;
+    /* Kelompok Kontrol Tengah-Kanan: Filter + Dropdown + Back/Next + Waktu */
+    .card-right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box-wrap {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 14px;
+      min-width: 165px;
+      max-width: 220px;
+      flex: 1;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      width: 13px;
+      height: 13px;
+      color: var(--slate-400);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      padding: 0 12px 0 30px;
+      font-size: 11.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.12s;
+    }
+    .search-input::placeholder { color: var(--slate-400); }
+    .search-input:focus { border-color: var(--steel-400); }
+
+    .team-select {
+      height: 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ice-200);
+      background: #ffffff;
+      color: var(--slate-900);
+      padding: 0 13px;
+      font-size: 11.5px;
+      font-weight: 800;
+      min-width: 210px;
+      max-width: 250px;
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Gaya Tombol Kapsul Referensi Gambar 5 */
+    .btn-pill {
+      height: 34px;
+      border-radius: 999px;
+      padding: 0 15px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.06s, background 0.12s, box-shadow 0.12s, border-color 0.12s;
+      white-space: nowrap;
+    }
+    .btn-pill:active:not(:disabled) { transform: scale(0.98); }
+    .btn-pill:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-pill-light {
+      background: #ffffff;
+      color: var(--steel-700);
+      border: 1.5px solid var(--ice-200);
+      box-shadow: 0 2px 6px rgba(17, 25, 39, 0.12);
+    }
+    .btn-pill-light:hover:not(:disabled) {
+      background: var(--ice-50);
+      border-color: var(--steel-400);
+    }
+
+    .btn-pill-primary {
+      background: linear-gradient(180deg, var(--steel-600) 0%, var(--steel-700) 100%);
+      color: #ffffff;
+      border: 1.5px solid var(--steel-600);
+      box-shadow: 0 3px 8px rgba(30, 86, 160, 0.36);
+    }
+    .btn-pill-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, var(--steel-700) 0%, var(--steel-800) 100%);
+      border-color: var(--steel-700);
+    }
+
+    /* Kotak Waktu Tampil Kompak di Dalam Unified Card */
+    .waktu-card {
+      background: rgba(11, 18, 30, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 4px 8px 4px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-left: 2px;
     }
     .waktu-text-col {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 1px;
     }
     .waktu-label {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.4px;
       color: var(--slate-400);
       text-transform: uppercase;
     }
     .waktu-status-text {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      color: var(--emerald-500);
+      color: var(--emerald-400);
+      white-space: nowrap;
     }
-    .waktu-status-text.late {
-      color: #f87171;
-    }
+    .waktu-status-text.late { color: #f87171; }
     .waktu-input {
-      width: 84px;
-      height: 40px;
-      border-radius: 10px;
-      border: 2px solid var(--blue-500);
+      width: 72px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid var(--steel-500);
       background: #ffffff;
       color: var(--slate-900);
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 800;
       text-align: center;
       outline: none;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
     }
     .waktu-input:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.4);
+      border-color: var(--steel-400);
+      box-shadow: 0 0 0 2px rgba(99, 160, 224, 0.35);
     }
     .waktu-input.late {
       border-color: #ef4444;
       color: #dc2626;
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
     }
 
-    /* Baris 3: Filter Pencarian Sekolah + Dropdown Tim + Back/Next */
-    .filter-nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .search-box-wrap {
-      flex: 1;
-      min-width: 230px;
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      width: 15px;
-      height: 15px;
-      color: var(--slate-400);
-      pointer-events: none;
-    }
-    .search-input {
-      width: 100%;
-      height: 38px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.72);
-      color: #fff;
-      padding: 0 16px 0 38px;
-      font-size: 12px;
-      font-weight: 600;
-      outline: none;
-      transition: border-color 0.12s;
-    }
-    .search-input::placeholder {
-      color: var(--slate-400);
-    }
-    .search-input:focus {
-      border-color: var(--blue-500);
-    }
-
-    .nav-controls-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .team-select {
-      height: 38px;
-      border-radius: 999px;
-      border: none;
-      background: #ffffff;
-      color: var(--slate-900);
-      padding: 0 18px;
-      font-size: 12px;
-      font-weight: 800;
-      min-width: 255px;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .nav-pill {
-      height: 38px;
-      border-radius: 999px;
-      padding: 0 18px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      transition: transform 0.06s, opacity 0.12s;
-    }
-    .nav-pill:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-    .nav-pill.back {
-      background: #ffffff;
-      color: var(--blue-700);
-    }
-    .nav-pill.next {
-      background: var(--blue-600);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.42);
-    }
-    .nav-pill:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Baris 4: Tab Juri Gaya Chrome */
+    /* ================= CHROME-STYLE JUDGE TABS ================= */
     .chrome-tabs {
       display: flex;
       align-items: flex-end;
       gap: 4px;
       overflow-x: auto;
-      padding-top: 2px;
       scrollbar-width: none;
     }
     .chrome-tabs::-webkit-scrollbar { display: none; }
@@ -452,13 +456,13 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 15px;
-      border-radius: 11px 11px 0 0;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 10px 10px 0 0;
       border: none;
       background: rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -470,7 +474,8 @@
     }
     .chrome-tab.active {
       background: #ffffff;
-      color: var(--slate-900);
+      color: var(--navy-900);
+      font-weight: 800;
       box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
     }
 
@@ -478,18 +483,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 18px;
-      height: 18px;
+      min-width: 17px;
+      height: 17px;
       padding: 0 5px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       background: rgba(148, 163, 184, 0.25);
       color: #94a3b8;
     }
     .chrome-tab.active .tab-badge {
-      background: var(--slate-200);
-      color: var(--slate-700);
+      background: var(--ice-100);
+      color: var(--steel-700);
     }
     .tab-badge.saved {
       background: #dcfce7 !important;
@@ -500,7 +505,7 @@
       color: #b45309 !important;
     }
 
-    /* ================= MAIN WORKSPACE (ANTI OVERLAP STICKY) ================= */
+    /* ================= MAIN WORKSPACE (MAKSIMAL UNTUK FORM NILAI) ================= */
     .workspace {
       flex: 1;
       display: flex;
@@ -513,31 +518,32 @@
     .sub-toolbar {
       flex-shrink: 0;
       z-index: 25;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--slate-200);
-      padding: 8px 18px;
+      background: var(--ice-50);
+      border-bottom: 1px solid var(--ice-200);
+      padding: 6px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .sub-info {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 12px;
+      gap: 8px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--slate-800);
+      color: var(--navy-900);
     }
     .score-live-pill {
-      background: var(--blue-50);
-      color: var(--blue-700);
-      border: 1px solid var(--blue-100);
-      padding: 4px 11px;
+      background: #ffffff;
+      color: var(--steel-700);
+      border: 1.5px solid var(--ice-200);
+      padding: 3px 11px;
       border-radius: 999px;
       font-weight: 800;
+      box-shadow: 0 1px 3px rgba(30, 86, 160, 0.08);
     }
 
     .sub-actions {
@@ -547,30 +553,35 @@
       gap: 8px;
     }
 
+    /* Tombol Kapsul Sekunder ala Gambar 5 */
     .pill-action {
-      height: 32px;
+      height: 31px;
       border-radius: 999px;
       padding: 0 14px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: 1.5px solid var(--slate-300);
-      background: #fff;
-      color: var(--slate-700);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      border: 1.5px solid var(--ice-200);
+      background: #ffffff;
+      color: var(--steel-700);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+      transition: background 0.12s, border-color 0.12s;
     }
-    .pill-action:hover { background: var(--slate-50); }
+    .pill-action:hover {
+      background: var(--ice-50);
+      border-color: var(--steel-400);
+    }
     .pill-action.vafor-zero {
-      border-color: #f59e0b;
+      border-color: #fcd34d;
       background: #fffbeb;
       color: #b45309;
     }
     .pill-action.vafor-zero:hover { background: #fef3c7; }
     .pill-action.vafor-zero-all {
-      border-color: #d97706;
+      border-color: #f59e0b;
       background: #fef3c7;
       color: #92400e;
     }
@@ -578,14 +589,17 @@
       border-color: #fecaca;
       color: #dc2626;
     }
-    .pill-action.danger:hover { background: #fef2f2; }
+    .pill-action.danger:hover {
+      background: #fef2f2;
+      border-color: #f87171;
+    }
 
     /* ================= MATRIX TABLE ================= */
     .matrix-wrap {
       flex: 1;
       width: 100%;
       overflow: auto;
-      padding-bottom: 76px;
+      padding-bottom: 64px;
       position: relative;
     }
 
@@ -600,12 +614,12 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      padding: 9px 6px;
-      font-size: 11px;
+      padding: 8px 6px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      border-bottom: 2px solid var(--slate-300);
+      border-bottom: 2px solid var(--ice-200);
       border-right: 1px solid var(--slate-200);
       background: #f8fafc;
     }
@@ -613,52 +627,52 @@
     table.score-matrix thead th.col-sticky-no {
       left: 0;
       z-index: 25;
-      width: 48px;
-      min-width: 48px;
+      width: 46px;
+      min-width: 46px;
       text-align: center;
     }
     table.score-matrix thead th.col-sticky-name {
-      left: 48px;
+      left: 46px;
       z-index: 25;
-      min-width: 270px;
+      min-width: 265px;
       max-width: 340px;
       text-align: left;
       padding-left: 12px;
-      border-right: 2px solid var(--slate-300);
+      border-right: 2px solid var(--ice-200);
     }
 
     th.grp-0  { background: #f1f5f9 !important; color: var(--z-hd); }
     th.grp-k  { background: #fee2e2 !important; color: #b91c1c; }
     th.grp-c  { background: #fef3c7 !important; color: #b45309; }
     th.grp-b  { background: #dcfce7 !important; color: #15803d; }
-    th.grp-sb { background: #dbeafe !important; color: #1d4ed8; }
+    th.grp-sb { background: #dbeafe !important; color: var(--steel-700); }
 
     tr.section-divider td {
-      background: var(--slate-800);
+      background: var(--navy-850);
       color: #fff;
       font-weight: 800;
-      font-size: 12px;
-      padding: 8px 14px;
+      font-size: 11.5px;
+      padding: 7px 14px;
       letter-spacing: 0.4px;
     }
     tr.sub-divider td {
-      background: var(--slate-200);
-      color: var(--slate-800);
+      background: var(--ice-100);
+      color: var(--navy-900);
       font-weight: 800;
       font-size: 11px;
-      padding: 6px 14px;
+      padding: 5px 14px;
       letter-spacing: 0.4px;
     }
 
     table.score-matrix tbody tr.item-row td {
       border-bottom: 1px solid var(--slate-200);
       border-right: 1px solid rgba(226, 232, 240, 0.7);
-      padding: 6px 5px;
+      padding: 5px 5px;
       vertical-align: middle;
     }
     table.score-matrix tbody tr.item-row:hover td.cell-no,
     table.score-matrix tbody tr.item-row:hover td.cell-name {
-      background: #f1f5f9;
+      background: var(--ice-50);
     }
 
     td.cell-no {
@@ -678,14 +692,14 @@
 
     td.cell-name {
       position: sticky;
-      left: 48px;
+      left: 46px;
       z-index: 10;
       background: #fff;
       padding-left: 12px !important;
       padding-right: 10px !important;
       font-weight: 600;
       color: var(--slate-800);
-      border-right: 2px solid var(--slate-300) !important;
+      border-right: 2px solid var(--ice-200) !important;
     }
 
     td.zone-0  { background: var(--z-bg); text-align: center; }
@@ -697,39 +711,40 @@
     /* Capsule Score Pill Buttons */
     .score-pill {
       min-width: 44px;
-      height: 31px;
+      height: 30px;
       padding: 0 10px;
       border-radius: 999px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid var(--ice-200);
       background: #ffffff;
       color: var(--slate-900);
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-      transition: transform 0.05s ease, background 0.06s ease, color 0.06s ease;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: transform 0.05s ease, background 0.06s ease, color 0.06s ease, border-color 0.06s ease;
     }
     .score-pill:hover {
-      border-color: var(--blue-600);
-      background: var(--blue-50);
+      border-color: var(--steel-600);
+      background: var(--ice-50);
       transform: translateY(-1px);
     }
     .score-pill:focus {
-      outline: 2px solid #38bdf8;
+      outline: 2px solid var(--steel-400);
       outline-offset: 1px;
     }
     .score-pill.selected {
-      background: var(--blue-700) !important;
-      border-color: var(--blue-700) !important;
+      background: linear-gradient(180deg, var(--steel-600) 0%, var(--steel-700) 100%) !important;
+      border-color: var(--steel-700) !important;
       color: #ffffff !important;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.38);
+      box-shadow: 0 2px 6px rgba(30, 86, 160, 0.38);
     }
 
     /* ================= PENGURANGAN & REKAP CARDS ================= */
     .scroll-panel {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px 90px 16px;
+      padding: 16px 16px 80px 16px;
+      background: var(--ice-50);
     }
     .panel-container {
       max-width: 980px;
@@ -737,17 +752,17 @@
     }
     .card-box {
       background: #fff;
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--ice-200);
       border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(17, 25, 39, 0.04);
     }
     .card-box-header {
       background: var(--navy-900);
       color: #fff;
       padding: 10px 16px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
@@ -760,13 +775,13 @@
       grid-template-columns: 36px 1fr 140px 165px;
       align-items: center;
       gap: 10px;
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-bottom: 1px solid var(--slate-200);
       font-size: 13px;
     }
     .penalty-row:last-child { border-bottom: none; }
     .penalty-rate {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #dc2626;
       background: #fef2f2;
@@ -776,9 +791,9 @@
     }
     .penalty-input {
       width: 100%;
-      height: 34px;
+      height: 33px;
       border-radius: 999px;
-      border: 1.5px solid var(--slate-300);
+      border: 1.5px solid var(--ice-200);
       padding: 0 12px;
       font-size: 13px;
       font-weight: 800;
@@ -790,34 +805,34 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .stat-card {
       background: #fff;
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--ice-200);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 13px 16px;
     }
     .stat-card small {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--slate-500);
       text-transform: uppercase;
     }
     .stat-card strong {
       display: block;
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       color: var(--navy-900);
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .stat-card.highlight {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, var(--steel-800) 0%, var(--steel-700) 100%);
       color: #fff;
       border: none;
     }
-    .stat-card.highlight small { color: #bfdbfe; }
+    .stat-card.highlight small { color: var(--ice-100); }
     .stat-card.highlight strong { color: #fff; }
     .stat-card.disk {
       background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
@@ -832,10 +847,10 @@
       border: 1.5px solid #fca5a5;
       color: #b91c1c;
       border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 13px;
+      padding: 11px 16px;
+      font-size: 12.5px;
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -848,29 +863,30 @@
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
-      border-top: 1px solid var(--slate-300);
-      padding: 10px 18px;
+      border-top: 1px solid var(--ice-200);
+      padding: 8px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -2px 10px rgba(17, 25, 39, 0.06);
     }
 
     .progress-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 13px;
+      gap: 10px;
+      font-size: 12.5px;
       font-weight: 700;
+      color: var(--slate-700);
     }
     .progress-bar-bg {
-      width: 140px;
+      width: 130px;
       height: 8px;
-      background: var(--slate-200);
+      background: var(--ice-100);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -882,28 +898,30 @@
     }
 
     .save-btn {
-      height: 38px;
+      height: 36px;
       border-radius: 999px;
       padding: 0 22px;
-      border: none;
-      background: var(--blue-700);
+      border: 1.5px solid var(--steel-600);
+      background: linear-gradient(180deg, var(--steel-600) 0%, var(--steel-700) 100%);
       color: #fff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
+      gap: 7px;
+      box-shadow: 0 3px 10px rgba(30, 86, 160, 0.34);
     }
-    .save-btn:hover { background: #1e40af; }
+    .save-btn:hover {
+      background: linear-gradient(180deg, var(--steel-700) 0%, var(--steel-800) 100%);
+    }
     .save-btn:disabled { opacity: 0.6; cursor: wait; }
 
     /* ================= MODAL & TOAST ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(17, 25, 39, 0.65);
       z-index: 50;
       display: none;
       align-items: center;
@@ -919,13 +937,13 @@
       padding: 20px;
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
     }
-    .modal-card h3 { margin: 0 0 8px 0; font-size: 16px; }
+    .modal-card h3 { margin: 0 0 8px 0; font-size: 16px; color: var(--navy-900); }
     .modal-card p { margin: 0 0 12px 0; font-size: 12px; color: var(--slate-500); line-height: 1.5; }
     .modal-input {
       width: 100%;
       height: 38px;
       border-radius: 8px;
-      border: 1.5px solid var(--slate-300);
+      border: 1.5px solid var(--ice-200);
       padding: 0 12px;
       font-size: 12px;
       margin-bottom: 14px;
@@ -933,12 +951,12 @@
 
     .toast {
       position: fixed;
-      top: 16px;
-      right: 18px;
+      top: 14px;
+      right: 16px;
       z-index: 60;
       background: var(--navy-900);
       color: #fff;
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -957,83 +975,87 @@
 <body>
 
 <div class="app-shell">
-  <!-- TOP HEADER (LAYOUT GAMBAR PERTAMA) -->
+  <!-- TOP HEADER DENGAN SATU UNIFIED CARD (GABUNGAN GAMBAR 1, 2, DAN 3) -->
   <header class="topbar">
-    <!-- BARIS 1: BRAND + SWITCHER TINGKAT + GANJIL/GENAP + STATUS FILE -->
-    <div class="topbar-row1">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span class="brand-title">SISTEM INPUT PENILAIAN LKBB PASKARAKSA VOL 4</span>
-        <span class="brand-sub">• Rekap Andalan</span>
-      </div>
-
-      <div class="file-switchers">
-        <div class="seg-group" id="grpTingkat">
-          <button type="button" class="seg-btn active" data-val="SMP" onclick="setTingkat('SMP')">SMP/MTs</button>
-          <button type="button" class="seg-btn" data-val="SMA" onclick="setTingkat('SMA')">SMA/SMK/MA</button>
+    <div class="unified-header-card">
+      <!-- BAGIAN ATAS CARD (GAMBAR 2): JUDUL SISTEM + SWITCHER TINGKAT & GANJIL/GENAP + STATUS -->
+      <div class="card-top-strip">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-title">SISTEM INPUT PENILAIAN LKBB PASKARAKSA VOL 4</span>
+          <span class="brand-sub">• Rekap Andalan</span>
         </div>
 
-        <div class="seg-group" id="grpOperator">
-          <button type="button" class="seg-btn active" data-val="GANJIL" onclick="setOperator('GANJIL')">GANJIL</button>
-          <button type="button" class="seg-btn" data-val="GENAP" onclick="setOperator('GENAP')">GENAP</button>
-        </div>
-
-        <button type="button" class="api-pill" id="apiPillBtn" onclick="openApiModal()" title="Klik untuk mengatur URL Web App Google Apps Script">
-          <span class="status-dot" id="apiDot"></span>
-          <span id="apiLabel">01.INPUT GANJIL SMP/MTs • Mode Lokal</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- BARIS 2: KARTU PESERTA AKTIF & WAKTU TAMPIL -->
-    <div class="participant-card">
-      <div class="team-hero-left">
-        <div class="urut-box">
-          <small>URUT</small>
-          <strong id="dispUrut">01</strong>
-        </div>
-        <div>
-          <div class="team-hero-top">
-            <span class="hero-eyebrow">PESERTA AKTIF DINILAI</span>
-            <span class="hero-cat-pill" id="dispCategoryBadge">SMP/MTs • GANJIL</span>
+        <div class="file-switchers">
+          <div class="seg-group" id="grpTingkat">
+            <button type="button" class="seg-btn active" data-val="SMP" onclick="setTingkat('SMP')">SMP/MTs</button>
+            <button type="button" class="seg-btn" data-val="SMA" onclick="setTingkat('SMA')">SMA/SMK/MA</button>
           </div>
-          <div class="team-info-title" id="dispTeamName">SMPN 14 MADIUN B</div>
-          <div class="team-info-meta">
-            <span>Status Rekap: <strong class="rekap-status-val" id="dispRekapStatus">0 / 6 Form Tersimpan</strong></span>
-            <span class="meta-sep">|</span>
-            <span class="kbd-hint">Navigasi Keyboard: <kbd class="kbd-chip">↑ ↓ ← →</kbd> + <kbd class="kbd-chip">Enter</kbd></span>
+
+          <div class="seg-group" id="grpOperator">
+            <button type="button" class="seg-btn active" data-val="GANJIL" onclick="setOperator('GANJIL')">GANJIL</button>
+            <button type="button" class="seg-btn" data-val="GENAP" onclick="setOperator('GENAP')">GENAP</button>
+          </div>
+
+          <button type="button" class="api-pill" id="apiPillBtn" onclick="openApiModal()" title="Klik untuk mengatur URL Web App Google Apps Script">
+            <span class="status-dot" id="apiDot"></span>
+            <span id="apiLabel">01.INPUT GANJIL SMP/MTs • Mode Lokal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BAGIAN UTAMA CARD (GABUNGAN GAMBAR 3 & GAMBAR 1): PESERTA + FILTER/NAVIGASI + WAKTU -->
+      <div class="card-main-row">
+        <div class="team-hero-left">
+          <div class="urut-box">
+            <small>URUT</small>
+            <strong id="dispUrut">01</strong>
+          </div>
+          <div>
+            <div class="team-hero-top">
+              <span class="hero-eyebrow">PESERTA AKTIF DINILAI</span>
+              <span class="hero-cat-pill" id="dispCategoryBadge">SMP/MTs • GANJIL</span>
+            </div>
+            <div class="team-info-title" id="dispTeamName">SMPN 14 MADIUN B</div>
+            <div class="team-info-meta">
+              <span>Status Rekap: <strong class="rekap-status-val" id="dispRekapStatus">0 / 6 Form Tersimpan</strong></span>
+              <span class="meta-sep">|</span>
+              <span class="kbd-hint">Keyboard: <kbd class="kbd-chip">↑ ↓ ← →</kbd> + <kbd class="kbd-chip">Enter</kbd></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-right-controls">
+          <div class="search-box-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Filter sekolah / no. urut..." oninput="filterTeams()" />
+          </div>
+
+          <select class="team-select" id="teamSelect" onchange="selectTeam(this.value)"></select>
+
+          <button type="button" class="btn-pill btn-pill-light" id="btnBack" onclick="stepTeam(-1)">
+            <span>←</span><span>Back</span>
+          </button>
+          <button type="button" class="btn-pill btn-pill-primary" id="btnNext" onclick="stepTeam(1)">
+            <span>Next</span><span>→</span>
+          </button>
+
+          <div class="waktu-card">
+            <div class="waktu-text-col">
+              <label class="waktu-label" for="waktuInput">WAKTU TAMPIL (MAX 9:30)</label>
+              <div class="waktu-status-text" id="waktuStatusText">Aman • Tanpa minus</div>
+            </div>
+            <input type="text" class="waktu-input" id="waktuInput" value="00:00" placeholder="08:45"
+                   oninput="onWaktuLiveInput()" onchange="onWaktuCommit()" onkeydown="onWaktuKeydown(event)" />
           </div>
         </div>
       </div>
-
-      <div class="waktu-card">
-        <div class="waktu-text-col">
-          <label class="waktu-label" for="waktuInput">WAKTU TAMPIL (MAX 9:30)</label>
-          <div class="waktu-status-text" id="waktuStatusText">Aman • Tidak ada minus waktu</div>
-        </div>
-        <input type="text" class="waktu-input" id="waktuInput" value="00:00" placeholder="08:45"
-               oninput="onWaktuLiveInput()" onchange="onWaktuCommit()" onkeydown="onWaktuKeydown(event)" />
-      </div>
     </div>
 
-    <!-- BARIS 3: FILTER SEKOLAH + DROPDOWN URUT + BACK / NEXT -->
-    <div class="filter-nav-bar">
-      <div class="search-box-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" class="search-input" id="searchInput" placeholder="Filter nama sekolah / no. urut..." oninput="filterTeams()" />
-      </div>
-
-      <div class="nav-controls-group">
-        <select class="team-select" id="teamSelect" onchange="selectTeam(this.value)"></select>
-        <button type="button" class="nav-pill back" id="btnBack" onclick="stepTeam(-1)">← Back</button>
-        <button type="button" class="nav-pill next" id="btnNext" onclick="stepTeam(1)">Next →</button>
-      </div>
-    </div>
-
-    <!-- BARIS 4: CHROME-STYLE JUDGE TABS -->
+    <!-- CHROME-STYLE JUDGE TABS -->
     <nav class="chrome-tabs" id="chromeTabs">
       <button type="button" class="chrome-tab active" data-tab="pbb_1" onclick="switchTab('pbb_1')">
         PBB &amp; Danton • J1 <span class="tab-badge" id="badge_pbb_1">•</span>
@@ -1089,8 +1111,8 @@
     </p>
     <input type="url" class="modal-input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/...../exec" />
     <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button type="button" class="pill-action" onclick="closeApiModal()">Batal</button>
-      <button type="button" class="save-btn" style="height:34px;" onclick="saveGasUrl()">Simpan &amp; Muat Data</button>
+      <button type="button" class="pill-action" onclick="closeApiModal()">✕ Batal</button>
+      <button type="button" class="save-btn" style="height:32px;" onclick="saveGasUrl()">✓ Simpan &amp; Muat Data</button>
     </div>
   </div>
 </div>
@@ -1522,11 +1544,11 @@ function onWaktuLiveInput() {
   if (res.excess > 0) {
     statusEl.classList.add("late");
     inp.classList.add("late");
-    statusEl.textContent = `Lebih +${res.excess} dtk • Minus ${res.penalty}`;
+    statusEl.textContent = `Lebih +${res.excess} dtk (${res.penalty})`;
   } else {
     statusEl.classList.remove("late");
     inp.classList.remove("late");
-    statusEl.textContent = "Aman • Tidak ada minus waktu";
+    statusEl.textContent = "Aman • Tanpa minus";
   }
 }
 
@@ -1567,11 +1589,11 @@ function updateWaktuPenaltyDisplay() {
   if (res.excess > 0) {
     statusEl.classList.add("late");
     inp.classList.add("late");
-    statusEl.textContent = `Lebih +${res.excess} dtk • Minus ${res.penalty}`;
+    statusEl.textContent = `Lebih +${res.excess} dtk (${res.penalty})`;
   } else {
     statusEl.classList.remove("late");
     inp.classList.remove("late");
-    statusEl.textContent = "Aman • Tidak ada minus waktu";
+    statusEl.textContent = "Aman • Tanpa minus";
   }
 }
 
@@ -1870,7 +1892,7 @@ function renderPenguranganView() {
         <div class="card-box">
           <div class="card-box-header">
             <span>G. PENGURANGAN KEJUARAAN UMUM (OPSIONAL)</span>
-            <span style="font-size:11px; color:#93c5fd;">Hanya mengurangi Nilai Juara Umum • Kosongkan jika tidak ada</span>
+            <span style="font-size:11px; color:#cbd9ea;">Hanya mengurangi Nilai Juara Umum • Kosongkan jika tidak ada</span>
           </div>
   `;
 
@@ -1893,7 +1915,7 @@ function renderPenguranganView() {
   html += `</div><div class="card-box">
       <div class="card-box-header">
         <span>G. PENGURANGAN KEJUARAAN PERINGKAT (OPSIONAL)</span>
-        <span style="font-size:11px; color:#93c5fd;">Mengurangi Juara Peringkat &amp; Juara Umum • Denda waktu otomatis</span>
+        <span style="font-size:11px; color:#cbd9ea;">Mengurangi Juara Peringkat &amp; Juara Umum • Denda waktu otomatis</span>
       </div>`;
 
   RUBRIK.PENGURANGAN_PERINGKAT.forEach((item, idx) => {
