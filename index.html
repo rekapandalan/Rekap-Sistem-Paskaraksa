@@ -6,44 +6,78 @@
   <title>Sistem Input Penilaian LKBB Paskaraksa Vol 4 — Rekap Andalan</title>
   <style>
     :root {
-      /* Palet Warna Referensi Gambar 4: Deep Navy, Steel-Royal Blue & Crisp Ice-White */
-      --navy-950: #111927;
-      --navy-900: #182232;
-      --navy-850: #1f2d42;
-      --navy-800: #263852;
-      --steel-800: #16427a;
-      --steel-700: #1e56a0;
-      --steel-600: #2b6cb0;
-      --steel-500: #3b7cc4;
-      --steel-400: #63a0e0;
-      --ice-200:   #cbd9ea;
-      --ice-100:   #e4edf7;
-      --ice-50:    #f2f6fb;
+      /* Default Theme Variables (GANJIL = Merah) */
+      --topbar-top:    #1b1114;
+      --topbar-bot:    #26171b;
+      --card-bg-1:     rgba(54, 28, 35, 0.95);
+      --card-bg-2:     rgba(36, 19, 24, 0.97);
+      --card-border:   rgba(248, 113, 113, 0.28);
 
-      --emerald-500: #10b981;
-      --emerald-400: #34d399;
-      --amber-400:   #fbbf24;
-      --slate-50:    #f8fafc;
-      --slate-100:   #f1f5f9;
-      --slate-200:   #e2e8f0;
-      --slate-300:   #cbd5e1;
-      --slate-400:   #94a3b8;
-      --slate-500:   #64748b;
-      --slate-700:   #334155;
-      --slate-800:   #1e293b;
-      --slate-900:   #0f172a;
+      --primary-800:   #7f1d1d;
+      --primary-700:   #991b1b;
+      --primary-600:   #b91c1c;
+      --primary-500:   #dc2626;
+      --primary-400:   #f87171;
+      --primary-glow:  rgba(220, 38, 38, 0.38);
 
-      /* Zona Warna Rubrik */
-      --k-bg:  #fef2f2;
-      --k-hd:  #dc2626;
-      --c-bg:  #fefce8;
-      --c-hd:  #d97706;
-      --b-bg:  #f0fdf4;
-      --b-hd:  #16a34a;
-      --sb-bg: #eff6ff;
-      --sb-hd: #1e56a0;
-      --z-bg:  #f8fafc;
-      --z-hd:  #475569;
+      --surface-bg:    #e8ecf1;
+      --surface-card:  #f4f6f9;
+      --surface-alt:   #edf1f6;
+      --tint-soft:     #f9eded;
+      --tint-border:   #e2bcbc;
+
+      --emerald-500:   #10b981;
+      --emerald-400:   #34d399;
+      --amber-500:     #f59e0b;
+      --amber-400:     #fbbf24;
+
+      --slate-200:     #cbd5e1;
+      --slate-300:     #94a3b8;
+      --slate-400:     #94a3b8;
+      --slate-500:     #64748b;
+      --slate-700:     #334155;
+      --slate-800:     #1e293b;
+      --slate-900:     #0f172a;
+
+      /* Warna Kelompok Nilai (Redup, Tegas & Nyaman di Mata) */
+      --z-hd-bg:  #cbd5e1;
+      --z-hd-tx:  #1e293b;
+      --z-cell:   #dfe5ec;
+
+      --k-hd-bg:  #f5bcbc;
+      --k-hd-tx:  #7f1d1d;
+      --k-cell:   #f4dcdc;
+
+      --c-hd-bg:  #f3dc99;
+      --c-hd-tx:  #78350f;
+      --c-cell:   #f3e7c2;
+
+      --b-hd-bg:  #b5e5c7;
+      --b-hd-tx:  #14532d;
+      --b-cell:   #d7ecdf;
+
+      --sb-hd-bg: #b8d3f6;
+      --sb-hd-tx: #1e3a8a;
+      --sb-cell:  #d8e5f5;
+    }
+
+    /* Tema GENAP = Biru */
+    body.theme-genap {
+      --topbar-top:    #111927;
+      --topbar-bot:    #182232;
+      --card-bg-1:     rgba(31, 45, 66, 0.95);
+      --card-bg-2:     rgba(24, 34, 50, 0.97);
+      --card-border:   rgba(99, 160, 224, 0.28);
+
+      --primary-800:   #16427a;
+      --primary-700:   #1e56a0;
+      --primary-600:   #2b6cb0;
+      --primary-500:   #3b7cc4;
+      --primary-400:   #63a0e0;
+      --primary-glow:  rgba(30, 86, 160, 0.38);
+
+      --tint-soft:     #ebf1f8;
+      --tint-border:   #bdd0e6;
     }
 
     * { box-sizing: border-box; }
@@ -52,7 +86,7 @@
       padding: 0;
       height: 100%;
       font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--ice-50);
+      background: var(--surface-bg);
       color: var(--slate-900);
       font-variant-numeric: tabular-nums;
     }
@@ -66,24 +100,25 @@
 
     /* ================= HEADER TERPADU & RAMPING ================= */
     .topbar {
-      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      background: linear-gradient(180deg, var(--topbar-top) 0%, var(--topbar-bot) 100%);
       color: #fff;
-      padding: 8px 16px 0 16px;
-      border-bottom: 1px solid var(--navy-800);
+      padding: 8px 14px 0 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       flex-shrink: 0;
+      transition: background 0.2s ease;
     }
 
-    /* Satu Unified Card menggabungkan Gambar 1, 2, dan 3 */
     .unified-header-card {
-      background: linear-gradient(135deg, rgba(31, 45, 66, 0.94) 0%, rgba(24, 34, 50, 0.96) 100%);
-      border: 1px solid rgba(99, 160, 224, 0.24);
+      background: linear-gradient(135deg, var(--card-bg-1) 0%, var(--card-bg-2) 100%);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 8px 14px;
       margin-bottom: 8px;
-      box-shadow: 0 4px 14px rgba(8, 13, 23, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    /* Baris Atas Card: Brand + Switcher Tingkat & Ganjil/Genap + Status Sheet (Gambar 2) */
+    /* Baris Atas Card: Brand + Switcher Tingkat & Ganjil/Genap + Status Sheet */
     .card-top-strip {
       display: flex;
       flex-wrap: wrap;
@@ -92,7 +127,7 @@
       gap: 8px;
       padding-bottom: 7px;
       margin-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .brand {
@@ -102,11 +137,11 @@
       flex-wrap: wrap;
     }
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--steel-400);
-      box-shadow: 0 0 8px var(--steel-400);
+      background: var(--primary-400);
+      box-shadow: 0 0 8px var(--primary-400);
       flex-shrink: 0;
     }
     .brand-title {
@@ -118,7 +153,7 @@
     .brand-sub {
       font-size: 11.5px;
       font-weight: 500;
-      color: var(--slate-400);
+      color: #cbd5e1;
     }
 
     .file-switchers {
@@ -130,8 +165,8 @@
 
     .seg-group {
       display: inline-flex;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(10, 14, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 999px;
       padding: 2px;
     }
@@ -141,25 +176,25 @@
       color: #cbd5e1;
       font-size: 10.5px;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.12s, color 0.12s;
+      transition: background 0.15s, color 0.15s;
     }
     .seg-btn:hover { color: #fff; }
     .seg-btn.active {
-      background: linear-gradient(180deg, var(--steel-600) 0%, var(--steel-700) 100%);
+      background: linear-gradient(180deg, var(--primary-500) 0%, var(--primary-700) 100%);
       color: #fff;
       font-weight: 800;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
     }
 
     .api-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(6, 78, 59, 0.42);
-      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: rgba(6, 78, 59, 0.48);
+      border: 1px solid rgba(16, 185, 129, 0.42);
       color: var(--emerald-400);
       border-radius: 999px;
       padding: 4px 11px;
@@ -168,10 +203,10 @@
       cursor: pointer;
       transition: background 0.12s;
     }
-    .api-pill:hover { background: rgba(6, 78, 59, 0.65); }
+    .api-pill:hover { background: rgba(6, 78, 59, 0.7); }
     .api-pill.local-mode {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.38);
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.42);
       color: #fcd34d;
     }
     .status-dot {
@@ -187,26 +222,26 @@
       box-shadow: 0 0 6px #f59e0b;
     }
 
-    /* Baris Utama Card: Peserta Aktif (Kiri) + Filter & Navigasi (Tengah) + Waktu Tampil (Kanan) */
+    /* Baris Utama Card: [Peserta Kiri] | [Waktu Tampil Tengah] | [Dropdown + Back + Next Kanan] */
     .card-main-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .team-hero-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 240px;
+      gap: 11px;
+      min-width: 245px;
     }
 
     .urut-box {
-      width: 44px;
-      height: 46px;
-      background: linear-gradient(180deg, var(--steel-500) 0%, var(--steel-700) 100%);
+      width: 46px;
+      height: 48px;
+      background: linear-gradient(180deg, var(--primary-500) 0%, var(--primary-700) 100%);
       color: #fff;
       border-radius: 10px;
       display: flex;
@@ -214,16 +249,16 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(30, 86, 160, 0.45);
+      box-shadow: 0 3px 10px var(--primary-glow);
     }
     .urut-box small {
       font-size: 8px;
       font-weight: 800;
       letter-spacing: 0.6px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .urut-box strong {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       line-height: 1.05;
       margin-top: 1px;
@@ -239,24 +274,24 @@
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      color: var(--steel-400);
+      color: var(--primary-400);
       text-transform: uppercase;
     }
     .hero-cat-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f1f5f9;
       border-radius: 999px;
       padding: 1px 8px;
       font-size: 9.5px;
       font-weight: 700;
     }
     .team-info-title {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 0.2px;
-      line-height: 1.15;
+      line-height: 1.18;
       margin: 2px 0;
     }
     .team-info-meta {
@@ -264,7 +299,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      font-size: 10.5px;
+      font-size: 11px;
       color: #cbd5e1;
       font-weight: 600;
     }
@@ -275,251 +310,248 @@
     .rekap-status-val.complete {
       color: #4ade80;
     }
-    .meta-sep { color: rgba(255, 255, 255, 0.22); }
-    .kbd-hint {
-      color: var(--slate-400);
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-    .kbd-chip {
-      display: inline-block;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 4px;
-      padding: 0 5px;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #e2e8f0;
+
+    /* Kotak Waktu Tampil di Posisi Tengah (Menggantikan Filter) */
+    @keyframes pulseAmber {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50%      { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
     }
 
-    /* Kelompok Kontrol Tengah-Kanan: Filter + Dropdown + Back/Next + Waktu */
-    .card-right-controls {
+    .waktu-card {
+      background: rgba(10, 14, 22, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 5px 10px 5px 13px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .waktu-card.needs-input {
+      background: rgba(120, 53, 15, 0.52);
+      border: 2px solid var(--amber-400);
+      animation: pulseAmber 1.8s infinite;
+    }
+    .waktu-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .waktu-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #e2e8f0;
+      text-transform: uppercase;
+    }
+    .waktu-status-text {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--emerald-400);
+      white-space: nowrap;
+    }
+    .waktu-status-text.warn {
+      color: var(--amber-400);
+      font-weight: 800;
+    }
+    .waktu-status-text.late {
+      color: #fca5a5;
+      font-weight: 800;
+    }
+    .waktu-input {
+      width: 78px;
+      height: 35px;
+      border-radius: 8px;
+      border: 2px solid var(--primary-500);
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 16px;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+    }
+    .waktu-card.needs-input .waktu-input {
+      border-color: var(--amber-400);
+      background: #fffbeb;
+    }
+    .waktu-input:focus {
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.4);
+    }
+    .waktu-input.late {
+      border-color: #ef4444;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    /* Kelompok Navigasi Peserta di Sebelah Kanan */
+    .card-nav-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 7px;
-      flex: 1;
-      justify-content: flex-end;
+      margin-left: auto;
     }
-
-    .search-box-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      min-width: 165px;
-      max-width: 220px;
-      flex: 1;
-    }
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      width: 13px;
-      height: 13px;
-      color: var(--slate-400);
-      pointer-events: none;
-    }
-    .search-input {
-      width: 100%;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.72);
-      color: #fff;
-      padding: 0 12px 0 30px;
-      font-size: 11.5px;
-      font-weight: 600;
-      outline: none;
-      transition: border-color 0.12s;
-    }
-    .search-input::placeholder { color: var(--slate-400); }
-    .search-input:focus { border-color: var(--steel-400); }
 
     .team-select {
-      height: 34px;
+      height: 36px;
       border-radius: 999px;
-      border: 1.5px solid var(--ice-200);
-      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: #f8fafc;
       color: var(--slate-900);
-      padding: 0 13px;
-      font-size: 11.5px;
+      padding: 0 14px;
+      font-size: 12px;
       font-weight: 800;
-      min-width: 210px;
-      max-width: 250px;
+      min-width: 235px;
+      max-width: 290px;
       cursor: pointer;
       outline: none;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
-    /* Gaya Tombol Kapsul Referensi Gambar 5 */
     .btn-pill {
-      height: 34px;
+      height: 36px;
       border-radius: 999px;
       padding: 0 15px;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.06s, background 0.12s, box-shadow 0.12s, border-color 0.12s;
+      transition: transform 0.06s, background 0.12s, border-color 0.12s;
       white-space: nowrap;
     }
     .btn-pill:active:not(:disabled) { transform: scale(0.98); }
     .btn-pill:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-pill-light {
-      background: #ffffff;
-      color: var(--steel-700);
-      border: 1.5px solid var(--ice-200);
-      box-shadow: 0 2px 6px rgba(17, 25, 39, 0.12);
+      background: #f8fafc;
+      color: var(--primary-700);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     }
     .btn-pill-light:hover:not(:disabled) {
-      background: var(--ice-50);
-      border-color: var(--steel-400);
+      background: #ffffff;
+      border-color: var(--primary-400);
     }
 
     .btn-pill-primary {
-      background: linear-gradient(180deg, var(--steel-600) 0%, var(--steel-700) 100%);
+      background: linear-gradient(180deg, var(--primary-500) 0%, var(--primary-700) 100%);
       color: #ffffff;
-      border: 1.5px solid var(--steel-600);
-      box-shadow: 0 3px 8px rgba(30, 86, 160, 0.36);
+      border: 1.5px solid var(--primary-400);
+      box-shadow: 0 3px 9px var(--primary-glow);
     }
     .btn-pill-primary:hover:not(:disabled) {
-      background: linear-gradient(180deg, var(--steel-700) 0%, var(--steel-800) 100%);
-      border-color: var(--steel-700);
+      background: linear-gradient(180deg, var(--primary-600) 0%, var(--primary-800) 100%);
     }
 
-    /* Kotak Waktu Tampil Kompak di Dalam Unified Card */
-    .waktu-card {
-      background: rgba(11, 18, 30, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 4px 8px 4px 11px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-left: 2px;
-    }
-    .waktu-text-col {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-    .waktu-label {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--slate-400);
-      text-transform: uppercase;
-    }
-    .waktu-status-text {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--emerald-400);
-      white-space: nowrap;
-    }
-    .waktu-status-text.late { color: #f87171; }
-    .waktu-input {
-      width: 72px;
-      height: 32px;
-      border-radius: 8px;
-      border: 2px solid var(--steel-500);
-      background: #ffffff;
-      color: var(--slate-900);
-      font-size: 15px;
-      font-weight: 800;
-      text-align: center;
-      outline: none;
-    }
-    .waktu-input:focus {
-      border-color: var(--steel-400);
-      box-shadow: 0 0 0 2px rgba(99, 160, 224, 0.35);
-    }
-    .waktu-input.late {
-      border-color: #ef4444;
-      color: #dc2626;
-    }
-
-    /* ================= CHROME-STYLE JUDGE TABS ================= */
+    /* ================= TAB SEIMBANG MEMENUHI SEPANJANG LAYAR ================= */
     .chrome-tabs {
-      display: flex;
-      align-items: flex-end;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      width: 100%;
+      align-items: end;
     }
-    .chrome-tabs::-webkit-scrollbar { display: none; }
+    @media (max-width: 900px) {
+      .chrome-tabs {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .chrome-tabs::-webkit-scrollbar { display: none; }
+      .chrome-tab { flex: 1 0 auto; min-width: 120px; }
+    }
 
     .chrome-tab {
-      position: relative;
+      width: 100%;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 6px;
       border-radius: 10px 10px 0 0;
       border: none;
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.09);
+      color: #e2e8f0;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: background 0.12s, color 0.12s;
     }
     .chrome-tab:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       color: #fff;
     }
     .chrome-tab.active {
-      background: #ffffff;
-      color: var(--navy-900);
+      background: var(--surface-card);
+      color: var(--slate-900);
       font-weight: 800;
-      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.18);
     }
 
     .tab-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 17px;
-      height: 17px;
+      min-width: 18px;
+      height: 18px;
       padding: 0 5px;
       border-radius: 999px;
       font-size: 9.5px;
       font-weight: 800;
       background: rgba(148, 163, 184, 0.25);
-      color: #94a3b8;
+      color: #cbd5e1;
+      flex-shrink: 0;
     }
     .chrome-tab.active .tab-badge {
-      background: var(--ice-100);
-      color: var(--steel-700);
+      background: var(--tint-soft);
+      color: var(--primary-700);
     }
     .tab-badge.saved {
-      background: #dcfce7 !important;
-      color: #15803d !important;
+      background: #bbf7d0 !important;
+      color: #14532d !important;
     }
     .tab-badge.draft {
-      background: #fef3c7 !important;
-      color: #b45309 !important;
+      background: #fde68a !important;
+      color: #78350f !important;
     }
 
-    /* ================= MAIN WORKSPACE (MAKSIMAL UNTUK FORM NILAI) ================= */
+    /* ================= BANNER PENANDA WAKTU BELUM DIISI ================= */
+    .waktu-alert-bar {
+      background: #fef3c7;
+      border-bottom: 1.5px solid #f59e0b;
+      color: #78350f;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .waktu-alert-bar.hidden { display: none; }
+
+    /* ================= MAIN WORKSPACE (WARNA LEBIH REDUP & NYAMAN) ================= */
     .workspace {
       flex: 1;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: #ffffff;
+      background: var(--surface-card);
       position: relative;
     }
 
     .sub-toolbar {
       flex-shrink: 0;
       z-index: 25;
-      background: var(--ice-50);
-      border-bottom: 1px solid var(--ice-200);
+      background: var(--surface-alt);
+      border-bottom: 1.5px solid var(--slate-200);
       padding: 6px 16px;
       display: flex;
       flex-wrap: wrap;
@@ -531,19 +563,40 @@
     .sub-info {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
-      color: var(--navy-900);
+      color: var(--slate-900);
     }
     .score-live-pill {
-      background: #ffffff;
-      color: var(--steel-700);
-      border: 1.5px solid var(--ice-200);
-      padding: 3px 11px;
+      background: var(--tint-soft);
+      color: var(--primary-700);
+      border: 1.5px solid var(--tint-border);
+      padding: 3px 12px;
       border-radius: 999px;
       font-weight: 800;
-      box-shadow: 0 1px 3px rgba(30, 86, 160, 0.08);
+    }
+    .lock-status-pill {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #86efac;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .edit-mode-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
     }
 
     .sub-actions {
@@ -553,213 +606,238 @@
       gap: 8px;
     }
 
-    /* Tombol Kapsul Sekunder ala Gambar 5 */
     .pill-action {
-      height: 31px;
+      height: 32px;
       border-radius: 999px;
       padding: 0 14px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: 1.5px solid var(--ice-200);
-      background: #ffffff;
-      color: var(--steel-700);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+      border: 1.5px solid var(--slate-300);
+      background: #f8fafc;
+      color: var(--slate-800);
       transition: background 0.12s, border-color 0.12s;
     }
-    .pill-action:hover {
-      background: var(--ice-50);
-      border-color: var(--steel-400);
+    .pill-action:hover:not(:disabled) {
+      background: #ffffff;
+      border-color: var(--primary-500);
+      color: var(--primary-700);
     }
+    .pill-action:disabled { opacity: 0.45; cursor: not-allowed; }
     .pill-action.vafor-zero {
-      border-color: #fcd34d;
-      background: #fffbeb;
-      color: #b45309;
-    }
-    .pill-action.vafor-zero:hover { background: #fef3c7; }
-    .pill-action.vafor-zero-all {
       border-color: #f59e0b;
       background: #fef3c7;
       color: #92400e;
     }
-    .pill-action.danger {
-      border-color: #fecaca;
-      color: #dc2626;
+    .pill-action.vafor-zero-all {
+      border-color: #d97706;
+      background: #fde68a;
+      color: #78350f;
     }
-    .pill-action.danger:hover {
+    .pill-action.danger {
+      border-color: #fca5a5;
       background: #fef2f2;
-      border-color: #f87171;
+      color: #b91c1c;
+    }
+    .pill-action.danger:hover:not(:disabled) {
+      background: #fee2e2;
+      border-color: #ef4444;
+    }
+    .pill-action.edit-trigger {
+      border-color: #f59e0b;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .pill-action.edit-trigger:hover {
+      background: #fde68a;
     }
 
-    /* ================= MATRIX TABLE ================= */
+    /* ================= MATRIX TABLE (TEGAS, REDUP, KAPSUL BESAR) ================= */
     .matrix-wrap {
       flex: 1;
       width: 100%;
       overflow: auto;
-      padding-bottom: 64px;
+      padding-bottom: 68px;
       position: relative;
+      background: var(--surface-bg);
     }
 
     table.score-matrix {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     table.score-matrix thead th {
       position: sticky;
       top: 0;
       z-index: 20;
-      padding: 8px 6px;
-      font-size: 10.5px;
-      font-weight: 800;
+      padding: 10px 6px;
+      font-size: 11.5px;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      border-bottom: 2px solid var(--ice-200);
-      border-right: 1px solid var(--slate-200);
-      background: #f8fafc;
+      letter-spacing: 0.45px;
+      border-bottom: 2px solid var(--slate-300);
+      border-right: 1px solid var(--slate-300);
+      background: var(--surface-alt);
     }
 
     table.score-matrix thead th.col-sticky-no {
       left: 0;
       z-index: 25;
-      width: 46px;
-      min-width: 46px;
+      width: 52px;
+      min-width: 52px;
       text-align: center;
     }
     table.score-matrix thead th.col-sticky-name {
-      left: 46px;
+      left: 52px;
       z-index: 25;
-      min-width: 265px;
-      max-width: 340px;
+      min-width: 245px;
+      max-width: 315px;
       text-align: left;
-      padding-left: 12px;
-      border-right: 2px solid var(--ice-200);
+      padding-left: 14px;
+      border-right: 2px solid var(--slate-300);
     }
 
-    th.grp-0  { background: #f1f5f9 !important; color: var(--z-hd); }
-    th.grp-k  { background: #fee2e2 !important; color: #b91c1c; }
-    th.grp-c  { background: #fef3c7 !important; color: #b45309; }
-    th.grp-b  { background: #dcfce7 !important; color: #15803d; }
-    th.grp-sb { background: #dbeafe !important; color: var(--steel-700); }
+    /* Header Kelompok Nilai & Batas Vertikal Tegas Antar Kelompok */
+    th.grp-0  { background: var(--z-hd-bg) !important;  color: var(--z-hd-tx);  border-right: 2px solid var(--slate-300) !important; }
+    th.grp-k  { background: var(--k-hd-bg) !important;  color: var(--k-hd-tx);  border-right: 2px solid var(--slate-300) !important; }
+    th.grp-c  { background: var(--c-hd-bg) !important;  color: var(--c-hd-tx);  border-right: 2px solid var(--slate-300) !important; }
+    th.grp-b  { background: var(--b-hd-bg) !important;  color: var(--b-hd-tx);  border-right: 2px solid var(--slate-300) !important; }
+    th.grp-sb { background: var(--sb-hd-bg) !important; color: var(--sb-hd-tx); }
 
     tr.section-divider td {
-      background: var(--navy-850);
-      color: #fff;
+      background: var(--topbar-bot);
+      color: #f8fafc;
       font-weight: 800;
-      font-size: 11.5px;
-      padding: 7px 14px;
-      letter-spacing: 0.4px;
+      font-size: 12px;
+      padding: 8px 14px;
+      letter-spacing: 0.45px;
+      border-top: 1.5px solid var(--slate-300);
+      border-bottom: 1.5px solid var(--slate-300);
     }
     tr.sub-divider td {
-      background: var(--ice-100);
-      color: var(--navy-900);
+      background: #dce3ec;
+      color: var(--slate-900);
       font-weight: 800;
-      font-size: 11px;
-      padding: 5px 14px;
+      font-size: 11.5px;
+      padding: 6px 14px;
       letter-spacing: 0.4px;
+      border-bottom: 1.5px solid var(--slate-300);
     }
 
     table.score-matrix tbody tr.item-row td {
-      border-bottom: 1px solid var(--slate-200);
-      border-right: 1px solid rgba(226, 232, 240, 0.7);
-      padding: 5px 5px;
+      border-bottom: 1.5px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      padding: 7px 6px;
       vertical-align: middle;
-    }
-    table.score-matrix tbody tr.item-row:hover td.cell-no,
-    table.score-matrix tbody tr.item-row:hover td.cell-name {
-      background: var(--ice-50);
     }
 
     td.cell-no {
       position: sticky;
       left: 0;
       z-index: 10;
-      background: #fff;
+      background: var(--surface-card);
       text-align: center;
+      font-size: 14px;
       font-weight: 800;
-      color: var(--slate-500);
-      border-left: 4px solid #f59e0b;
+      color: var(--slate-700);
+      border-left: 5px solid #f59e0b;
     }
     tr.item-row.filled td.cell-no {
       border-left-color: #16a34a;
       color: #15803d;
     }
 
+    /* Kolom Aba-Aba: Teks Lebih Besar & Dekat dengan Garis Batas */
     td.cell-name {
       position: sticky;
-      left: 46px;
+      left: 52px;
       z-index: 10;
-      background: #fff;
-      padding-left: 12px !important;
-      padding-right: 10px !important;
-      font-weight: 600;
-      color: var(--slate-800);
-      border-right: 2px solid var(--ice-200) !important;
+      background: var(--surface-card);
+      padding: 8px 12px 8px 14px !important;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--slate-900);
+      border-right: 2px solid var(--slate-300) !important;
+    }
+    table.score-matrix tbody tr.item-row:hover td.cell-no,
+    table.score-matrix tbody tr.item-row:hover td.cell-name {
+      background: #e9eef5;
     }
 
-    td.zone-0  { background: var(--z-bg); text-align: center; }
-    td.zone-k  { background: var(--k-bg); text-align: center; }
-    td.zone-c  { background: var(--c-bg); text-align: center; }
-    td.zone-b  { background: var(--b-bg); text-align: center; }
-    td.zone-sb { background: var(--sb-bg); text-align: center; }
+    /* Warna Latar Kelompok Nilai yang Lebih Tegas namun Redup */
+    td.zone-0  { background: var(--z-cell);  text-align: center; }
+    td.zone-k  { background: var(--k-cell);  text-align: center; }
+    td.zone-c  { background: var(--c-cell);  text-align: center; }
+    td.zone-b  { background: var(--b-cell);  text-align: center; }
+    td.zone-sb { background: var(--sb-cell); text-align: center; }
+    td.zone-end { border-right: 2px solid var(--slate-300) !important; }
 
-    /* Capsule Score Pill Buttons */
+    /* Kapsul Nilai Lebih Besar & Proporsional dengan Angkanya */
     .score-pill {
-      min-width: 44px;
-      height: 30px;
-      padding: 0 10px;
+      min-width: 56px;
+      height: 36px;
+      padding: 0 12px;
       border-radius: 999px;
-      border: 1.5px solid var(--ice-200);
-      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      background: #f8fafc;
       color: var(--slate-900);
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-      transition: transform 0.05s ease, background 0.06s ease, color 0.06s ease, border-color 0.06s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      transition: transform 0.05s ease, background 0.08s ease, color 0.08s ease, border-color 0.08s ease;
     }
-    .score-pill:hover {
-      border-color: var(--steel-600);
-      background: var(--ice-50);
+    .score-pill:hover:not(:disabled) {
+      border-color: var(--primary-600);
+      background: #ffffff;
       transform: translateY(-1px);
     }
     .score-pill:focus {
-      outline: 2px solid var(--steel-400);
+      outline: 2.5px solid var(--primary-400);
       outline-offset: 1px;
     }
     .score-pill.selected {
-      background: linear-gradient(180deg, var(--steel-600) 0%, var(--steel-700) 100%) !important;
-      border-color: var(--steel-700) !important;
+      background: linear-gradient(180deg, var(--primary-500) 0%, var(--primary-700) 100%) !important;
+      border-color: var(--primary-800) !important;
       color: #ffffff !important;
-      box-shadow: 0 2px 6px rgba(30, 86, 160, 0.38);
+      box-shadow: 0 2px 7px var(--primary-glow);
+    }
+    .score-pill:disabled {
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+    .score-pill.selected:disabled {
+      opacity: 1;
     }
 
     /* ================= PENGURANGAN & REKAP CARDS ================= */
     .scroll-panel {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 16px 80px 16px;
-      background: var(--ice-50);
+      padding: 16px 16px 84px 16px;
+      background: var(--surface-bg);
     }
     .panel-container {
       max-width: 980px;
       margin: 0 auto;
     }
     .card-box {
-      background: #fff;
-      border: 1px solid var(--ice-200);
+      background: var(--surface-card);
+      border: 1.5px solid var(--slate-300);
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(17, 25, 39, 0.04);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
     .card-box-header {
-      background: var(--navy-900);
+      background: var(--topbar-bot);
       color: #fff;
       padding: 10px 16px;
       font-size: 12.5px;
@@ -772,33 +850,40 @@
     }
     .penalty-row {
       display: grid;
-      grid-template-columns: 36px 1fr 140px 165px;
+      grid-template-columns: 36px 1fr 140px 175px;
       align-items: center;
       gap: 10px;
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-bottom: 1px solid var(--slate-200);
-      font-size: 13px;
+      font-size: 13.5px;
+      font-weight: 600;
     }
     .penalty-row:last-child { border-bottom: none; }
     .penalty-rate {
       font-size: 11.5px;
-      font-weight: 700;
-      color: #dc2626;
-      background: #fef2f2;
+      font-weight: 800;
+      color: #991b1b;
+      background: var(--k-cell);
+      border: 1px solid #f5bcbc;
       padding: 4px 8px;
       border-radius: 999px;
       text-align: center;
     }
     .penalty-input {
       width: 100%;
-      height: 33px;
+      height: 34px;
       border-radius: 999px;
-      border: 1.5px solid var(--ice-200);
+      border: 1.5px solid var(--slate-300);
+      background: #ffffff;
       padding: 0 12px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       text-align: center;
-      color: #dc2626;
+      color: #b91c1c;
+    }
+    .penalty-input:disabled {
+      background: #e2e8f0;
+      cursor: not-allowed;
     }
 
     .rekap-grid {
@@ -808,34 +893,34 @@
       margin-bottom: 14px;
     }
     .stat-card {
-      background: #fff;
-      border: 1px solid var(--ice-200);
+      background: var(--surface-card);
+      border: 1.5px solid var(--slate-300);
       border-radius: 12px;
-      padding: 13px 16px;
+      padding: 14px 16px;
     }
     .stat-card small {
       display: block;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--slate-500);
       text-transform: uppercase;
     }
     .stat-card strong {
       display: block;
-      font-size: 23px;
-      font-weight: 800;
-      color: var(--navy-900);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--slate-900);
       margin-top: 3px;
     }
     .stat-card.highlight {
-      background: linear-gradient(135deg, var(--steel-800) 0%, var(--steel-700) 100%);
+      background: linear-gradient(135deg, var(--primary-800) 0%, var(--primary-600) 100%);
       color: #fff;
       border: none;
     }
-    .stat-card.highlight small { color: var(--ice-100); }
+    .stat-card.highlight small { color: rgba(255, 255, 255, 0.85); }
     .stat-card.highlight strong { color: #fff; }
     .stat-card.disk {
-      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
       color: #fff;
       border: none;
     }
@@ -843,9 +928,9 @@
     .stat-card.disk strong { color: #fff; font-size: 18px; }
 
     .disk-banner {
-      background: #fef2f2;
-      border: 1.5px solid #fca5a5;
-      color: #b91c1c;
+      background: var(--k-cell);
+      border: 1.5px solid #f5bcbc;
+      color: #7f1d1d;
       border-radius: 12px;
       padding: 11px 16px;
       font-size: 12.5px;
@@ -863,16 +948,15 @@
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--ice-200);
+      background: var(--surface-card);
+      border-top: 1.5px solid var(--slate-300);
       padding: 8px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 -2px 10px rgba(17, 25, 39, 0.06);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
     }
 
     .progress-wrap {
@@ -880,13 +964,13 @@
       align-items: center;
       gap: 10px;
       font-size: 12.5px;
-      font-weight: 700;
-      color: var(--slate-700);
+      font-weight: 800;
+      color: var(--slate-800);
     }
     .progress-bar-bg {
-      width: 130px;
+      width: 135px;
       height: 8px;
-      background: var(--ice-100);
+      background: var(--slate-200);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -901,8 +985,8 @@
       height: 36px;
       border-radius: 999px;
       padding: 0 22px;
-      border: 1.5px solid var(--steel-600);
-      background: linear-gradient(180deg, var(--steel-600) 0%, var(--steel-700) 100%);
+      border: 1.5px solid var(--primary-700);
+      background: linear-gradient(180deg, var(--primary-500) 0%, var(--primary-700) 100%);
       color: #fff;
       font-size: 12.5px;
       font-weight: 800;
@@ -910,18 +994,37 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      box-shadow: 0 3px 10px rgba(30, 86, 160, 0.34);
+      box-shadow: 0 3px 10px var(--primary-glow);
     }
-    .save-btn:hover {
-      background: linear-gradient(180deg, var(--steel-700) 0%, var(--steel-800) 100%);
+    .save-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, var(--primary-600) 0%, var(--primary-800) 100%);
     }
     .save-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .unlock-btn {
+      height: 36px;
+      border-radius: 999px;
+      padding: 0 22px;
+      border: 1.5px solid #d97706;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #451a03;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    }
+    .unlock-btn:hover {
+      background: linear-gradient(180deg, #fcd34d 0%, #fbbf24 100%);
+    }
 
     /* ================= MODAL & TOAST ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 25, 39, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       z-index: 50;
       display: none;
       align-items: center;
@@ -937,13 +1040,13 @@
       padding: 20px;
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
     }
-    .modal-card h3 { margin: 0 0 8px 0; font-size: 16px; color: var(--navy-900); }
+    .modal-card h3 { margin: 0 0 8px 0; font-size: 16px; color: var(--slate-900); }
     .modal-card p { margin: 0 0 12px 0; font-size: 12px; color: var(--slate-500); line-height: 1.5; }
     .modal-input {
       width: 100%;
       height: 38px;
       border-radius: 8px;
-      border: 1.5px solid var(--ice-200);
+      border: 1.5px solid var(--slate-300);
       padding: 0 12px;
       font-size: 12px;
       margin-bottom: 14px;
@@ -954,13 +1057,13 @@
       top: 14px;
       right: 16px;
       z-index: 60;
-      background: var(--navy-900);
+      background: var(--slate-900);
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
       opacity: 0;
       transform: translateY(-10px);
       pointer-events: none;
@@ -972,13 +1075,13 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-ganjil">
 
 <div class="app-shell">
-  <!-- TOP HEADER DENGAN SATU UNIFIED CARD (GABUNGAN GAMBAR 1, 2, DAN 3) -->
+  <!-- TOP HEADER DENGAN SATU UNIFIED CARD -->
   <header class="topbar">
     <div class="unified-header-card">
-      <!-- BAGIAN ATAS CARD (GAMBAR 2): JUDUL SISTEM + SWITCHER TINGKAT & GANJIL/GENAP + STATUS -->
+      <!-- BARIS ATAS: JUDUL SISTEM + SWITCHER TINGKAT & GANJIL/GENAP + STATUS -->
       <div class="card-top-strip">
         <div class="brand">
           <span class="brand-dot"></span>
@@ -1004,7 +1107,7 @@
         </div>
       </div>
 
-      <!-- BAGIAN UTAMA CARD (GABUNGAN GAMBAR 3 & GAMBAR 1): PESERTA + FILTER/NAVIGASI + WAKTU -->
+      <!-- BARIS UTAMA: [PESERTA AKTIF] | [WAKTU TAMPIL DI TENGAH] | [DROPDOWN + BACK + NEXT DI KANAN] -->
       <div class="card-main-row">
         <div class="team-hero-left">
           <div class="urut-box">
@@ -1019,21 +1122,22 @@
             <div class="team-info-title" id="dispTeamName">SMPN 14 MADIUN B</div>
             <div class="team-info-meta">
               <span>Status Rekap: <strong class="rekap-status-val" id="dispRekapStatus">0 / 6 Form Tersimpan</strong></span>
-              <span class="meta-sep">|</span>
-              <span class="kbd-hint">Keyboard: <kbd class="kbd-chip">↑ ↓ ← →</kbd> + <kbd class="kbd-chip">Enter</kbd></span>
             </div>
           </div>
         </div>
 
-        <div class="card-right-controls">
-          <div class="search-box-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" class="search-input" id="searchInput" placeholder="Filter sekolah / no. urut..." oninput="filterTeams()" />
+        <!-- WAKTU TAMPIL PINDAH KE POSISI FILTER -->
+        <div class="waktu-card needs-input" id="waktuCard">
+          <div class="waktu-text-col">
+            <label class="waktu-label" for="waktuInput">WAKTU TAMPIL (MAX 9:30)</label>
+            <div class="waktu-status-text warn" id="waktuStatusText">⚠️ Wajib isi waktu dulu!</div>
           </div>
+          <input type="text" class="waktu-input" id="waktuInput" value="00:00" placeholder="08:45"
+                 oninput="onWaktuLiveInput()" onchange="onWaktuCommit()" onkeydown="onWaktuKeydown(event)" />
+        </div>
 
+        <!-- DROPDOWN NOMOR URUT + BACK + NEXT DIGESER KE SAMPING KANAN -->
+        <div class="card-nav-controls">
           <select class="team-select" id="teamSelect" onchange="selectTeam(this.value)"></select>
 
           <button type="button" class="btn-pill btn-pill-light" id="btnBack" onclick="stepTeam(-1)">
@@ -1042,20 +1146,11 @@
           <button type="button" class="btn-pill btn-pill-primary" id="btnNext" onclick="stepTeam(1)">
             <span>Next</span><span>→</span>
           </button>
-
-          <div class="waktu-card">
-            <div class="waktu-text-col">
-              <label class="waktu-label" for="waktuInput">WAKTU TAMPIL (MAX 9:30)</label>
-              <div class="waktu-status-text" id="waktuStatusText">Aman • Tanpa minus</div>
-            </div>
-            <input type="text" class="waktu-input" id="waktuInput" value="00:00" placeholder="08:45"
-                   oninput="onWaktuLiveInput()" onchange="onWaktuCommit()" onkeydown="onWaktuKeydown(event)" />
-          </div>
         </div>
       </div>
     </div>
 
-    <!-- CHROME-STYLE JUDGE TABS -->
+    <!-- TAB SEIMBANG MEMENUHI SEPANJANG LAYAR -->
     <nav class="chrome-tabs" id="chromeTabs">
       <button type="button" class="chrome-tab active" data-tab="pbb_1" onclick="switchTab('pbb_1')">
         PBB &amp; Danton • J1 <span class="tab-badge" id="badge_pbb_1">•</span>
@@ -1076,7 +1171,7 @@
         Kostum • J1 <span class="tab-badge" id="badge_kostum_1">•</span>
       </button>
       <button type="button" class="chrome-tab" data-tab="pengurangan" onclick="switchTab('pengurangan')">
-        Pengurangan (Opsional) <span class="tab-badge" id="badge_pengurangan">-</span>
+        Pengurangan Poin <span class="tab-badge" id="badge_pengurangan">-</span>
       </button>
       <button type="button" class="chrome-tab" data-tab="rekap" onclick="switchTab('rekap')">
         📊 Rekap Nilai <span class="tab-badge" id="badge_rekap">0/6</span>
@@ -1084,18 +1179,27 @@
     </nav>
   </header>
 
+  <!-- PENANDA WAJIB INPUT WAKTU TAMPIL (MUNCUL SAAT WAKTU MASIH 00:00) -->
+  <div class="waktu-alert-bar" id="waktuAlertBar">
+    <span>⏱️ Waktu tampil peserta ini masih <strong>00:00</strong> — silakan input waktu tampil terlebih dahulu sebelum mengisi nilai.</span>
+    <button type="button" class="pill-action edit-trigger" style="height:26px; font-size:11px;" onclick="focusWaktuInput()">
+      Isi Waktu Sekarang
+    </button>
+  </div>
+
   <!-- MAIN WORKSPACE -->
   <main class="workspace" id="workspace"></main>
 
   <!-- STICKY FOOTER -->
   <footer class="footer-bar" id="footerBar">
-    <div class="progress-wrap">
+    <div class="progress-wrap" id="footerLeftWrap">
       <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
       <span id="progressText">Terisi: 0 / 34 item</span>
     </div>
 
-    <div class="sub-actions">
+    <div class="sub-actions" id="footerRightActions">
       <button type="button" class="pill-action danger" id="btnResetTab" onclick="resetCurrentTab()">✕ Reset Tab Ini</button>
+      <button type="button" class="unlock-btn" id="btnUnlockEdit" style="display:none;" onclick="unlockCurrentTabForEdit()">✏️ Ubah Nilai</button>
       <button type="button" class="save-btn" id="btnSave" onclick="saveCurrentTab()">✓ Simpan Nilai</button>
     </div>
   </footer>
@@ -1125,7 +1229,7 @@
  * KONFIGURASI UTAMA REKAP ANDALAN — LKBB PASKARAKSA VOL 4
  * ============================================================================
  */
-const DEFAULT_GAS_URL = ""; // Tempel URL Web App GAS (/exec) di sini agar otomatis aktif di semua perangkat
+const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzJ76XYyA9g8gByg-ajLIaP0g5ac-3KFCHm-TZc5VW-Z3R3u_NBQngM1MRNoEGUXhgLOA/exec"; // Tempel URL Web App GAS (/exec) di sini agar otomatis aktif di semua laptop
 
 const RUBRIK = {
   PBB: [
@@ -1232,7 +1336,6 @@ const state = {
   operator: "GANJIL",
   activeTab: "pbb_1",
   participants: [],
-  filteredParticipants: [],
   activeNo: "1",
   teamCache: {}
 };
@@ -1251,6 +1354,11 @@ function getFileLabel() {
   return numMap[getFileKey()] || getFileKey();
 }
 
+function applyOperatorTheme() {
+  document.body.classList.toggle("theme-genap", state.operator === "GENAP");
+  document.body.classList.toggle("theme-ganjil", state.operator === "GANJIL");
+}
+
 function createEmptyTeamData(no, namaTim) {
   return {
     no: String(no),
@@ -1267,7 +1375,8 @@ function createEmptyTeamData(no, namaTim) {
     kostum_1: Array(15).fill(null),
     penguranganUmum: ["", "", ""],
     penguranganPeringkat: ["", "", "", "", "", "", ""],
-    savedTabs: {}
+    savedTabs: {},
+    editingTabs: {}
   };
 }
 
@@ -1299,6 +1408,7 @@ function getCurrentTeamData() {
         if (!Array.isArray(base.penguranganUmum)) base.penguranganUmum = ["", "", ""];
         if (!Array.isArray(base.penguranganPeringkat)) base.penguranganPeringkat = ["", "", "", "", "", "", ""];
         if (!base.savedTabs) base.savedTabs = {};
+        base.editingTabs = {}; // Selalu mulai terkunci jika sudah tersimpan
       } catch (e) {}
     }
     state.teamCache[fk][state.activeNo] = base;
@@ -1306,16 +1416,22 @@ function getCurrentTeamData() {
   return state.teamCache[fk][state.activeNo];
 }
 
+function isTabLocked(d, tab) {
+  return Boolean(d.savedTabs && d.savedTabs[tab] && !(d.editingTabs && d.editingTabs[tab]));
+}
+
 function saveLocalDraft() {
   const fk = getFileKey();
   const data = getCurrentTeamData();
-  localStorage.setItem(`DRAFT_${fk}_${state.activeNo}`, JSON.stringify(data));
+  const toSave = { ...data, editingTabs: {} };
+  localStorage.setItem(`DRAFT_${fk}_${state.activeNo}`, JSON.stringify(toSave));
 }
 
 /**
  * INISIALISASI & KONEKSI GAS
  */
 async function init() {
+  applyOperatorTheme();
   updateApiStatusBadge();
   await loadParticipantsForFile();
 }
@@ -1365,13 +1481,13 @@ async function setOperator(op) {
   if (state.operator === op) return;
   state.operator = op;
   document.querySelectorAll("#grpOperator .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === op));
+  applyOperatorTheme();
   updateApiStatusBadge();
   await loadParticipantsForFile();
 }
 
 async function loadParticipantsForFile() {
   const fk = getFileKey();
-  document.getElementById("searchInput").value = "";
   updateApiStatusBadge();
 
   if (state.gasUrl) {
@@ -1388,37 +1504,20 @@ async function loadParticipantsForFile() {
     state.participants = getDemoParticipants(fk);
   }
 
-  state.filteredParticipants = [...state.participants];
-  if (state.filteredParticipants.length > 0) {
-    state.activeNo = state.filteredParticipants[0].no;
+  if (state.participants.length > 0) {
+    state.activeNo = state.participants[0].no;
   }
   renderTeamDropdown();
   await selectTeam(state.activeNo);
 }
 
-function filterTeams() {
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
-  state.filteredParticipants = state.participants.filter(p =>
-    p.no.toLowerCase().includes(q) ||
-    p.no.padStart(2, "0").includes(q) ||
-    p.namaTim.toLowerCase().includes(q)
-  );
-  renderTeamDropdown();
-
-  if (state.filteredParticipants.length > 0 && !state.filteredParticipants.some(p => p.no === state.activeNo)) {
-    selectTeam(state.filteredParticipants[0].no);
-  } else {
-    updateNavButtonsState();
-  }
-}
-
 function renderTeamDropdown() {
   const sel = document.getElementById("teamSelect");
-  if (state.filteredParticipants.length === 0) {
-    sel.innerHTML = `<option value="">-- Tidak ada tim cocok --</option>`;
+  if (state.participants.length === 0) {
+    sel.innerHTML = `<option value="">-- Tidak ada daftar peserta --</option>`;
     return;
   }
-  sel.innerHTML = state.filteredParticipants.map(p => {
+  sel.innerHTML = state.participants.map(p => {
     const padNo = p.no.padStart(2, "0");
     return `<option value="${p.no}" ${p.no === state.activeNo ? "selected" : ""}>No. Urut ${padNo} - ${p.namaTim}</option>`;
   }).join("");
@@ -1449,6 +1548,7 @@ async function selectTeam(no) {
           pengurangan: merged.penguranganUmum.some(v => v !== "" && v !== null) ||
                        merged.penguranganPeringkat.some(v => v !== "" && v !== null)
         };
+        merged.editingTabs = {};
         if (!state.teamCache[fk]) state.teamCache[fk] = {};
         state.teamCache[fk][state.activeNo] = merged;
       }
@@ -1463,22 +1563,28 @@ async function selectTeam(no) {
   updateTopParticipantHeader();
   updateTabBadges();
   renderWorkspace();
+
+  // Jika waktu tampil masih 00:00, langsung arahkan kursor ke kolom waktu agar operator input waktu dulu
+  const d = getCurrentTeamData();
+  if (isWaktuUnset(d.waktu)) {
+    focusWaktuInput();
+  }
 }
 
 function stepTeam(delta) {
-  const idx = state.filteredParticipants.findIndex(p => p.no === state.activeNo);
+  const idx = state.participants.findIndex(p => p.no === state.activeNo);
   const nextIdx = idx + delta;
-  if (nextIdx >= 0 && nextIdx < state.filteredParticipants.length) {
-    const targetNo = state.filteredParticipants[nextIdx].no;
+  if (nextIdx >= 0 && nextIdx < state.participants.length) {
+    const targetNo = state.participants[nextIdx].no;
     document.getElementById("teamSelect").value = targetNo;
     selectTeam(targetNo);
   }
 }
 
 function updateNavButtonsState() {
-  const idx = state.filteredParticipants.findIndex(p => p.no === state.activeNo);
+  const idx = state.participants.findIndex(p => p.no === state.activeNo);
   document.getElementById("btnBack").disabled = idx <= 0;
-  document.getElementById("btnNext").disabled = idx < 0 || idx >= state.filteredParticipants.length - 1;
+  document.getElementById("btnNext").disabled = idx < 0 || idx >= state.participants.length - 1;
 }
 
 function updateTopParticipantHeader() {
@@ -1510,8 +1616,21 @@ function updateSavedCountMeta() {
 }
 
 /**
- * WAKTU TAMPIL & OTOMATIS DENDA -5 POIN / DETIK (> 9:30)
+ * WAKTU TAMPIL, PENANDA WAJIB ISI & DENDA OTOMATIS -5 POIN / DETIK (> 9:30)
  */
+function isWaktuUnset(waktuStr) {
+  const clean = String(waktuStr || "").trim();
+  return clean === "" || clean === "00:00" || clean === "0:00";
+}
+
+function focusWaktuInput() {
+  const inp = document.getElementById("waktuInput");
+  if (inp) {
+    inp.focus();
+    inp.select();
+  }
+}
+
 function calcTimePenalty(waktuStr) {
   let clean = String(waktuStr || "00:00").trim().replace(".", ":");
   if (/^\d{3,4}$/.test(clean)) {
@@ -1539,17 +1658,8 @@ function calcTimePenalty(waktuStr) {
 function onWaktuLiveInput() {
   const inp = document.getElementById("waktuInput");
   const res = calcTimePenalty(inp.value);
-  const statusEl = document.getElementById("waktuStatusText");
   if (!res.valid) return;
-  if (res.excess > 0) {
-    statusEl.classList.add("late");
-    inp.classList.add("late");
-    statusEl.textContent = `Lebih +${res.excess} dtk (${res.penalty})`;
-  } else {
-    statusEl.classList.remove("late");
-    inp.classList.remove("late");
-    statusEl.textContent = "Aman • Tanpa minus";
-  }
+  applyWaktuVisualState(res);
 }
 
 function onWaktuKeydown(e) {
@@ -1584,21 +1694,36 @@ function onWaktuCommit() {
 function updateWaktuPenaltyDisplay() {
   const d = getCurrentTeamData();
   const res = calcTimePenalty(d.waktu);
+  applyWaktuVisualState(res);
+}
+
+function applyWaktuVisualState(res) {
+  const card = document.getElementById("waktuCard");
   const statusEl = document.getElementById("waktuStatusText");
   const inp = document.getElementById("waktuInput");
-  if (res.excess > 0) {
+  const alertBar = document.getElementById("waktuAlertBar");
+
+  const unset = isWaktuUnset(res.formatted);
+  card.classList.toggle("needs-input", unset);
+  if (alertBar) alertBar.classList.toggle("hidden", !unset);
+
+  statusEl.classList.remove("late", "warn");
+  inp.classList.remove("late");
+
+  if (unset) {
+    statusEl.classList.add("warn");
+    statusEl.textContent = "⚠️ Wajib isi waktu dulu!";
+  } else if (res.excess > 0) {
     statusEl.classList.add("late");
     inp.classList.add("late");
     statusEl.textContent = `Lebih +${res.excess} dtk (${res.penalty})`;
   } else {
-    statusEl.classList.remove("late");
-    inp.classList.remove("late");
     statusEl.textContent = "Aman • Tanpa minus";
   }
 }
 
 /**
- * PERPINDAHAN TAB & STATUS BADGE
+ * PERPINDAHAN TAB, STATUS BADGE & MODE KUNCI/UBAH NILAI
  */
 function switchTab(tabId) {
   state.activeTab = tabId;
@@ -1606,6 +1731,15 @@ function switchTab(tabId) {
     btn.classList.toggle("active", btn.dataset.tab === tabId);
   });
   renderWorkspace();
+}
+
+function unlockCurrentTabForEdit() {
+  const d = getCurrentTeamData();
+  const tab = state.activeTab;
+  if (!d.editingTabs) d.editingTabs = {};
+  d.editingTabs[tab] = true;
+  renderWorkspace();
+  showToast("✏️ Mode Ubah Nilai aktif — silakan ubah nilai lalu klik Simpan Perubahan.");
 }
 
 function updateTabBadges() {
@@ -1651,6 +1785,7 @@ function renderWorkspace() {
   const ws = document.getElementById("workspace");
   const footer = document.getElementById("footerBar");
   const tab = state.activeTab;
+  const d = getCurrentTeamData();
 
   if (tab === "rekap") {
     footer.style.display = "none";
@@ -1659,31 +1794,59 @@ function renderWorkspace() {
   }
 
   footer.style.display = "flex";
+  const locked = isTabLocked(d, tab);
+  const isEditingSaved = Boolean(d.savedTabs && d.savedTabs[tab] && d.editingTabs && d.editingTabs[tab]);
+
+  const btnReset = document.getElementById("btnResetTab");
+  const btnUnlock = document.getElementById("btnUnlockEdit");
+  const btnSave = document.getElementById("btnSave");
+
+  if (locked) {
+    btnReset.style.display = "none";
+    btnSave.style.display = "none";
+    btnUnlock.style.display = "inline-flex";
+  } else {
+    btnReset.style.display = "inline-flex";
+    btnSave.style.display = "inline-flex";
+    btnUnlock.style.display = "none";
+    if (tab === "pengurangan") {
+      btnSave.innerHTML = isEditingSaved ? "✓ Simpan Perubahan" : "✓ Simpan Pengurangan";
+    } else {
+      btnSave.innerHTML = isEditingSaved ? "✓ Simpan Perubahan" : "✓ Simpan Nilai";
+    }
+  }
 
   if (tab === "pengurangan") {
-    ws.innerHTML = renderPenguranganView();
+    ws.innerHTML = renderPenguranganView(locked, isEditingSaved);
     document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressText").textContent = "Opsional — Tidak wajib diisi";
-    document.getElementById("btnResetTab").style.display = "inline-flex";
-    document.getElementById("btnSave").innerHTML = "✓ Simpan Pengurangan";
+    document.getElementById("progressText").textContent = locked
+      ? "🔒 Pengurangan tersimpan — klik 'Ubah Nilai' untuk mengedit"
+      : "Opsional — Tidak wajib diisi";
     return;
   }
 
-  document.getElementById("btnResetTab").style.display = "inline-flex";
-  document.getElementById("btnSave").innerHTML = "✓ Simpan Nilai";
-
   if (tab.startsWith("pbb_")) {
-    ws.innerHTML = renderPbbDantonMatrix(tab.split("_")[1]);
+    ws.innerHTML = renderPbbDantonMatrix(tab.split("_")[1], locked, isEditingSaved);
   } else if (tab.startsWith("vafor_")) {
-    ws.innerHTML = renderVaforMatrix(tab.split("_")[1]);
+    ws.innerHTML = renderVaforMatrix(tab.split("_")[1], locked, isEditingSaved);
   } else if (tab === "kostum_1") {
-    ws.innerHTML = renderKostumMatrix();
+    ws.innerHTML = renderKostumMatrix(locked, isEditingSaved);
   }
 
-  updateFooterProgress();
+  updateFooterProgress(locked);
 }
 
-function renderPbbDantonMatrix(juri) {
+function getLockStatusBadgeHtml(locked, isEditingSaved) {
+  if (locked) {
+    return `<span class="lock-status-pill">🔒 Tersimpan di Spreadsheet</span>`;
+  }
+  if (isEditingSaved) {
+    return `<span class="edit-mode-pill">✏️ Mode Ubah Nilai Aktif</span>`;
+  }
+  return "";
+}
+
+function renderPbbDantonMatrix(juri, locked, isEditingSaved) {
   const d = getCurrentTeamData();
   const pbbVals = d[`pbb_${juri}`];
   const dantonVals = d[`danton_${juri}`];
@@ -1694,9 +1857,10 @@ function renderPbbDantonMatrix(juri) {
       <div class="sub-info">
         <span>FORM PBB &amp; DANTON — JURI ${juri}</span>
         <span class="score-live-pill" id="liveTotalPill">Total Juri ${juri}: ${totalSkor} / 1400</span>
+        ${getLockStatusBadgeHtml(locked, isEditingSaved)}
       </div>
       <div class="sub-actions">
-        <span style="font-size:11px; color:#64748b;">Tips: Panah ← ↑ → ↓ untuk pindah sel, Enter untuk pilih &amp; lanjut baris</span>
+        ${locked ? `<button type="button" class="pill-action edit-trigger" onclick="unlockCurrentTabForEdit()">✏️ Ubah Nilai</button>` : ""}
       </div>
     </div>
     <div class="matrix-wrap">
@@ -1704,7 +1868,7 @@ function renderPbbDantonMatrix(juri) {
         <thead>
           <tr>
             <th class="col-sticky-no">NO</th>
-            <th class="col-sticky-name">MATERI PENILAIAN (PBB &amp; DANTON)</th>
+            <th class="col-sticky-name">ABA-ABA / MATERI PENILAIAN</th>
             <th class="grp-0">0</th>
             <th class="grp-k" colspan="2">K (KURANG)</th>
             <th class="grp-c" colspan="3">C (CUKUP)</th>
@@ -1717,24 +1881,24 @@ function renderPbbDantonMatrix(juri) {
   `;
 
   RUBRIK.PBB.forEach((item, idx) => {
-    html += buildMatrixRowHtml("PBB", idx, item.no, item.nama, pbbVals[idx], [
-      { zone: "zone-0",  vals: [0] },
-      { zone: "zone-k",  vals: item.k },
-      { zone: "zone-c",  vals: item.c },
-      { zone: "zone-b",  vals: item.b },
-      { zone: "zone-sb", vals: item.sb }
+    html += buildMatrixRowHtml("PBB", idx, item.no, item.nama, pbbVals[idx], locked, [
+      { zone: "zone-0 zone-end",  vals: [0] },
+      { zone: "zone-k",           vals: item.k },
+      { zone: "zone-c",           vals: item.c },
+      { zone: "zone-b",           vals: item.b },
+      { zone: "zone-sb",          vals: item.sb }
     ]);
   });
 
   html += `<tr class="section-divider"><td colspan="12">B. MATERI DANTON (5 ASPEK • MAX 140)</td></tr>`;
 
   RUBRIK.DANTON.forEach((item, idx) => {
-    html += buildMatrixRowHtml("DANTON", idx, item.no, item.nama, dantonVals[idx], [
-      { zone: "zone-0",  vals: [0] },
-      { zone: "zone-k",  vals: item.k },
-      { zone: "zone-c",  vals: item.c },
-      { zone: "zone-b",  vals: item.b },
-      { zone: "zone-sb", vals: item.sb }
+    html += buildMatrixRowHtml("DANTON", idx, item.no, item.nama, dantonVals[idx], locked, [
+      { zone: "zone-0 zone-end",  vals: [0] },
+      { zone: "zone-k",           vals: item.k },
+      { zone: "zone-c",           vals: item.c },
+      { zone: "zone-b",           vals: item.b },
+      { zone: "zone-sb",          vals: item.sb }
     ]);
   });
 
@@ -1742,24 +1906,29 @@ function renderPbbDantonMatrix(juri) {
   return html;
 }
 
-function renderVaforMatrix(juri) {
+function renderVaforMatrix(juri, locked, isEditingSaved) {
   const d = getCurrentTeamData();
   const vf = d[`vafor_${juri}`];
   const totalSkor = [...vf.variasi, ...vf.formasi].reduce((a, b) => a + (Number(b) || 0), 0);
+
+  const vaforButtons = locked
+    ? `<button type="button" class="pill-action edit-trigger" onclick="unlockCurrentTabForEdit()">✏️ Ubah Nilai</button>`
+    : `<button type="button" class="pill-action vafor-zero" onclick="applyTanpaVafor(false)">
+         ⚡ Tanpa Vafor (Isi 0 Juri ${juri})
+       </button>
+       <button type="button" class="pill-action vafor-zero-all" onclick="applyTanpaVafor(true)">
+         ⚡ Tanpa Vafor (Juri 1 &amp; 2 = 0)
+       </button>`;
 
   let html = `
     <div class="sub-toolbar">
       <div class="sub-info">
         <span>FORM VARIASI &amp; FORMASI — JURI ${juri}</span>
         <span class="score-live-pill" id="liveTotalPill">Total Vafor Juri ${juri}: ${totalSkor} / 350</span>
+        ${getLockStatusBadgeHtml(locked, isEditingSaved)}
       </div>
       <div class="sub-actions">
-        <button type="button" class="pill-action vafor-zero" onclick="applyTanpaVafor(false)">
-          ⚡ Tanpa Vafor (Isi 0 Juri ${juri})
-        </button>
-        <button type="button" class="pill-action vafor-zero-all" onclick="applyTanpaVafor(true)">
-          ⚡ Tanpa Vafor (Juri 1 &amp; 2 = 0)
-        </button>
+        ${vaforButtons}
       </div>
     </div>
     <div class="matrix-wrap">
@@ -1780,24 +1949,24 @@ function renderVaforMatrix(juri) {
   `;
 
   RUBRIK.VARIASI.forEach((item, idx) => {
-    html += buildMatrixRowHtml("VARIASI", idx, item.no, item.nama, vf.variasi[idx], [
-      { zone: "zone-0",  vals: [0] },
-      { zone: "zone-k",  vals: item.k },
-      { zone: "zone-c",  vals: item.c },
-      { zone: "zone-b",  vals: item.b },
-      { zone: "zone-sb", vals: item.sb }
+    html += buildMatrixRowHtml("VARIASI", idx, item.no, item.nama, vf.variasi[idx], locked, [
+      { zone: "zone-0 zone-end",  vals: [0] },
+      { zone: "zone-k",           vals: item.k },
+      { zone: "zone-c",           vals: item.c },
+      { zone: "zone-b",           vals: item.b },
+      { zone: "zone-sb",          vals: item.sb }
     ]);
   });
 
   html += `<tr class="section-divider"><td colspan="9">D. MATERI FORMASI (13 KRITERIA • MAX 200)</td></tr>`;
 
   RUBRIK.FORMASI.forEach((item, idx) => {
-    html += buildMatrixRowHtml("FORMASI", idx, item.no, item.nama, vf.formasi[idx], [
-      { zone: "zone-0",  vals: [0] },
-      { zone: "zone-k",  vals: item.k },
-      { zone: "zone-c",  vals: item.c },
-      { zone: "zone-b",  vals: item.b },
-      { zone: "zone-sb", vals: item.sb }
+    html += buildMatrixRowHtml("FORMASI", idx, item.no, item.nama, vf.formasi[idx], locked, [
+      { zone: "zone-0 zone-end",  vals: [0] },
+      { zone: "zone-k",           vals: item.k },
+      { zone: "zone-c",           vals: item.c },
+      { zone: "zone-b",           vals: item.b },
+      { zone: "zone-sb",          vals: item.sb }
     ]);
   });
 
@@ -1805,7 +1974,7 @@ function renderVaforMatrix(juri) {
   return html;
 }
 
-function renderKostumMatrix() {
+function renderKostumMatrix(locked, isEditingSaved) {
   const d = getCurrentTeamData();
   const vals = d.kostum_1;
   const totalSkor = vals.reduce((a, b) => a + (Number(b) || 0), 0);
@@ -1815,9 +1984,12 @@ function renderKostumMatrix() {
       <div class="sub-info">
         <span>FORM PENILAIAN KOSTUM — JURI 1 (TUNGGAL)</span>
         <span class="score-live-pill" id="liveTotalPill">Total Kostum: ${totalSkor} / 90</span>
+        ${getLockStatusBadgeHtml(locked, isEditingSaved)}
       </div>
       <div class="sub-actions">
-        <span style="font-size:11px; color:#64748b;">Skala: K (1) • C (2–3) • B (4–5) • SB (6)</span>
+        ${locked
+          ? `<button type="button" class="pill-action edit-trigger" onclick="unlockCurrentTabForEdit()">✏️ Ubah Nilai</button>`
+          : `<span style="font-size:11.5px; font-weight:700; color:#475569;">Skala: K (1) • C (2–3) • B (4–5) • SB (6)</span>`}
       </div>
     </div>
     <div class="matrix-wrap">
@@ -1841,7 +2013,7 @@ function renderKostumMatrix() {
       lastGroup = item.group;
       html += `<tr class="sub-divider"><td colspan="8">${item.group}</td></tr>`;
     }
-    html += buildMatrixRowHtml("KOSTUM", idx, item.no, item.nama, vals[idx], [
+    html += buildMatrixRowHtml("KOSTUM", idx, item.no, item.nama, vals[idx], locked, [
       { zone: "zone-k",  vals: [1] },
       { zone: "zone-c",  vals: [2, 3] },
       { zone: "zone-b",  vals: [4, 5] },
@@ -1853,21 +2025,24 @@ function renderKostumMatrix() {
   return html;
 }
 
-function buildMatrixRowHtml(section, idx, no, nama, selectedVal, groups) {
+function buildMatrixRowHtml(section, idx, no, nama, selectedVal, locked, groups) {
   const isFilled = selectedVal !== null && selectedVal !== undefined;
   let cellsHtml = "";
   let btnIndex = 0;
 
   groups.forEach(g => {
-    g.vals.forEach(v => {
+    g.vals.forEach((v, vIdx) => {
       const activeClass = (isFilled && Number(selectedVal) === v) ? " selected" : "";
+      const isLastInZone = vIdx === g.vals.length - 1;
+      const borderClass = isLastInZone ? " zone-end" : "";
       cellsHtml += `
-        <td class="${g.zone}">
+        <td class="${g.zone}${borderClass}">
           <button type="button"
                   class="score-pill${activeClass}"
                   data-sec="${section}"
                   data-idx="${idx}"
                   data-col="${btnIndex}"
+                  ${locked ? "disabled" : ""}
                   onclick="pickScore('${section}', ${idx}, ${v}, this)">${v}</button>
         </td>`;
       btnIndex++;
@@ -1882,17 +2057,26 @@ function buildMatrixRowHtml(section, idx, no, nama, selectedVal, groups) {
     </tr>`;
 }
 
-function renderPenguranganView() {
+function renderPenguranganView(locked, isEditingSaved) {
   const d = getCurrentTeamData();
   const timeRes = calcTimePenalty(d.waktu);
 
   let html = `
+    <div class="sub-toolbar">
+      <div class="sub-info">
+        <span>FORM PENGURANGAN POIN</span>
+        ${getLockStatusBadgeHtml(locked, isEditingSaved)}
+      </div>
+      <div class="sub-actions">
+        ${locked ? `<button type="button" class="pill-action edit-trigger" onclick="unlockCurrentTabForEdit()">✏️ Ubah Nilai</button>` : ""}
+      </div>
+    </div>
     <div class="scroll-panel">
       <div class="panel-container">
         <div class="card-box">
           <div class="card-box-header">
-            <span>G. PENGURANGAN KEJUARAAN UMUM (OPSIONAL)</span>
-            <span style="font-size:11px; color:#cbd9ea;">Hanya mengurangi Nilai Juara Umum • Kosongkan jika tidak ada</span>
+            <span>G. PENGURANGAN KEJUARAAN UMUM</span>
+            <span style="font-size:11px; opacity:0.85;">Hanya mengurangi Nilai Juara Umum • Kosongkan jika tidak ada</span>
           </div>
   `;
 
@@ -1904,9 +2088,9 @@ function renderPenguranganView() {
         <span>${item.nama}</span>
         <span class="penalty-rate">${item.rate}</span>
         <div style="display:flex; gap:5px;">
-          <input type="number" class="penalty-input" value="${val}" placeholder="0"
+          <input type="number" class="penalty-input" value="${val}" placeholder="0" ${locked ? "disabled" : ""}
                  onchange="updatePenalty('UMUM', ${idx}, this.value)" />
-          <button type="button" class="pill-action" style="padding:0 10px;" title="Isi ${item.preset}"
+          <button type="button" class="pill-action" style="padding:0 10px;" ${locked ? "disabled" : ""}
                   onclick="togglePresetPenalty('UMUM', ${idx}, ${item.preset})">${item.preset}</button>
         </div>
       </div>`;
@@ -1914,8 +2098,8 @@ function renderPenguranganView() {
 
   html += `</div><div class="card-box">
       <div class="card-box-header">
-        <span>G. PENGURANGAN KEJUARAAN PERINGKAT (OPSIONAL)</span>
-        <span style="font-size:11px; color:#cbd9ea;">Mengurangi Juara Peringkat &amp; Juara Umum • Denda waktu otomatis</span>
+        <span>G. PENGURANGAN KEJUARAAN PERINGKAT</span>
+        <span style="font-size:11px; opacity:0.85;">Mengurangi Juara Peringkat &amp; Juara Umum • Denda waktu otomatis</span>
       </div>`;
 
   RUBRIK.PENGURANGAN_PERINGKAT.forEach((item, idx) => {
@@ -1923,11 +2107,11 @@ function renderPenguranganView() {
     if (item.isTime) {
       const autoStr = timeRes.penalty === 0 ? "0 (Aman)" : `${timeRes.penalty} (+${timeRes.excess} dtk)`;
       html += `
-        <div class="penalty-row" style="background:#f8fafc;">
+        <div class="penalty-row" style="background:var(--surface-alt);">
           <strong>${item.no}.</strong>
           <span>${item.nama}</span>
           <span class="penalty-rate">${item.rate}</span>
-          <input type="text" class="penalty-input" value="${autoStr}" readonly style="background:#f1f5f9;" />
+          <input type="text" class="penalty-input" value="${autoStr}" readonly style="background:#e2e8f0;" />
         </div>`;
     } else if (item.isDiskualifikasi) {
       const isDisk = String(val).toUpperCase() === "DISKUALIFIKASI";
@@ -1937,7 +2121,7 @@ function renderPenguranganView() {
           <span>${item.nama}</span>
           <span class="penalty-rate">${item.rate}</span>
           <button type="button" class="pill-action ${isDisk ? "danger" : ""}" style="justify-content:center;"
-                  onclick="toggleDiskualifikasi(${idx})">
+                  ${locked ? "disabled" : ""} onclick="toggleDiskualifikasi(${idx})">
             ${isDisk ? "⛔ DISKUALIFIKASI" : "Normal (Klik jika Disk)"}
           </button>
         </div>`;
@@ -1948,9 +2132,9 @@ function renderPenguranganView() {
           <span>${item.nama}</span>
           <span class="penalty-rate">${item.rate}</span>
           <div style="display:flex; gap:5px;">
-            <input type="number" class="penalty-input" value="${val}" placeholder="0"
+            <input type="number" class="penalty-input" value="${val}" placeholder="0" ${locked ? "disabled" : ""}
                    onchange="updatePenalty('PERINGKAT', ${idx}, this.value)" />
-            <button type="button" class="pill-action" style="padding:0 10px;"
+            <button type="button" class="pill-action" style="padding:0 10px;" ${locked ? "disabled" : ""}
                     onclick="togglePresetPenalty('PERINGKAT', ${idx}, ${item.preset})">${item.preset}</button>
           </div>
         </div>`;
@@ -1989,7 +2173,7 @@ function renderRekapView() {
   const diskBanner = isDisk ? `
     <div class="disk-banner">
       <span>⛔ STATUS PESERTA: DISKUALIFIKASI (Pemalsuan Anggota Pasukan)</span>
-      <button type="button" class="pill-action" onclick="switchTab('pengurangan')">Ubah di Tab Pengurangan</button>
+      <button type="button" class="pill-action" onclick="switchTab('pengurangan')">Ubah di Tab Pengurangan Poin</button>
     </div>` : "";
 
   return `
@@ -2025,8 +2209,8 @@ function renderRekapView() {
           <div class="penalty-row"><span>C.</span><span>Variasi (Juri 1: ${var1} | Juri 2: ${var2})</span><span>Max 300</span><strong>${var1 + var2}</strong></div>
           <div class="penalty-row"><span>D.</span><span>Formasi (Juri 1: ${for1} | Juri 2: ${for2})</span><span>Max 400</span><strong>${for1 + for2}</strong></div>
           <div class="penalty-row"><span>E.</span><span>Kostum (Juri 1 Tunggal)</span><span>Max 90</span><strong>${kos1}</strong></div>
-          <div class="penalty-row"><span>G1.</span><span>Pengurangan Juara Peringkat (termasuk waktu ${timeRes.penalty})</span><span>Min Peringkat</span><strong style="color:#dc2626;">${totalMinPeringkat}</strong></div>
-          <div class="penalty-row"><span>G2.</span><span>Pengurangan Juara Umum</span><span>Min Umum</span><strong style="color:#dc2626;">${minUmum}</strong></div>
+          <div class="penalty-row"><span>G1.</span><span>Pengurangan Juara Peringkat (termasuk waktu ${timeRes.penalty})</span><span>Min Peringkat</span><strong style="color:#b91c1c;">${totalMinPeringkat}</strong></div>
+          <div class="penalty-row"><span>G2.</span><span>Pengurangan Juara Umum</span><span>Min Umum</span><strong style="color:#b91c1c;">${minUmum}</strong></div>
         </div>
       </div>
     </div>
@@ -2039,6 +2223,7 @@ function renderRekapView() {
 function pickScore(section, idx, value, btnEl) {
   const d = getCurrentTeamData();
   const tab = state.activeTab;
+  if (isTabLocked(d, tab)) return;
 
   if (tab.startsWith("pbb_")) {
     const j = tab.split("_")[1];
@@ -2052,7 +2237,6 @@ function pickScore(section, idx, value, btnEl) {
     d.kostum_1[idx] = value;
   }
 
-  d.savedTabs[tab] = false;
   saveLocalDraft();
 
   const tr = document.getElementById(`row_${section}_${idx}`);
@@ -2084,10 +2268,10 @@ function updateLivePillAndFooter() {
       pill.textContent = `Total Kostum: ${tot} / 90`;
     }
   }
-  updateFooterProgress();
+  updateFooterProgress(isTabLocked(d, tab));
 }
 
-function updateFooterProgress() {
+function updateFooterProgress(locked) {
   const d = getCurrentTeamData();
   const tab = state.activeTab;
   let total = 0;
@@ -2099,19 +2283,25 @@ function updateFooterProgress() {
   const filled = countFilledForTab(d, tab);
   const pct = Math.round((filled / total) * 100);
   document.getElementById("progressFill").style.width = `${pct}%`;
-  document.getElementById("progressText").textContent =
-    filled === total ? `✅ Lengkap (${filled} / ${total} item) — Siap Simpan`
-                     : `Terisi: ${filled} / ${total} item (${total - filled} belum diisi)`;
+
+  if (locked) {
+    document.getElementById("progressText").textContent =
+      `🔒 Tersimpan (${filled} / ${total} item) — Klik "Ubah Nilai" untuk mengedit`;
+  } else {
+    document.getElementById("progressText").textContent =
+      filled === total ? `✅ Lengkap (${filled} / ${total} item) — Siap Simpan`
+                       : `Terisi: ${filled} / ${total} item (${total - filled} belum diisi)`;
+  }
 }
 
 function applyTanpaVafor(bothJudges) {
   const d = getCurrentTeamData();
+  if (isTabLocked(d, state.activeTab)) return;
   const targets = bothJudges ? ["1", "2"] : [state.activeTab.split("_")[1]];
 
   targets.forEach(j => {
     d[`vafor_${j}`].variasi = Array(10).fill(0);
     d[`vafor_${j}`].formasi = Array(13).fill(0);
-    d.savedTabs[`vafor_${j}`] = false;
   });
 
   saveLocalDraft();
@@ -2125,6 +2315,8 @@ function applyTanpaVafor(bothJudges) {
 function resetCurrentTab() {
   const d = getCurrentTeamData();
   const tab = state.activeTab;
+  if (isTabLocked(d, tab)) return;
+
   if (tab.startsWith("pbb_")) {
     const j = tab.split("_")[1];
     d[`pbb_${j}`] = Array(29).fill(null);
@@ -2139,7 +2331,6 @@ function resetCurrentTab() {
     const timeRes = calcTimePenalty(d.waktu);
     d.penguranganPeringkat = ["", "", "", timeRes.penalty === 0 ? "" : timeRes.penalty, "", "", ""];
   }
-  d.savedTabs[tab] = false;
   saveLocalDraft();
   updateTabBadges();
   renderWorkspace();
@@ -2148,19 +2339,19 @@ function resetCurrentTab() {
 
 function updatePenalty(type, idx, rawVal) {
   const d = getCurrentTeamData();
+  if (isTabLocked(d, "pengurangan")) return;
   const num = rawVal === "" ? "" : -Math.abs(Number(rawVal));
   if (type === "UMUM") d.penguranganUmum[idx] = num === 0 ? "" : num;
   else d.penguranganPeringkat[idx] = num === 0 ? "" : num;
-  d.savedTabs.pengurangan = false;
   saveLocalDraft();
   updateTabBadges();
 }
 
 function togglePresetPenalty(type, idx, preset) {
   const d = getCurrentTeamData();
+  if (isTabLocked(d, "pengurangan")) return;
   const arr = type === "UMUM" ? d.penguranganUmum : d.penguranganPeringkat;
   arr[idx] = (Number(arr[idx]) === preset) ? "" : preset;
-  d.savedTabs.pengurangan = false;
   saveLocalDraft();
   updateTabBadges();
   renderWorkspace();
@@ -2168,21 +2359,27 @@ function togglePresetPenalty(type, idx, preset) {
 
 function toggleDiskualifikasi(idx) {
   const d = getCurrentTeamData();
+  if (isTabLocked(d, "pengurangan")) return;
   const cur = String(d.penguranganPeringkat[idx] || "").toUpperCase();
   d.penguranganPeringkat[idx] = cur === "DISKUALIFIKASI" ? "" : "DISKUALIFIKASI";
-  d.savedTabs.pengurangan = false;
   saveLocalDraft();
   updateTabBadges();
   renderWorkspace();
 }
 
 /**
- * SIMPAN NILAI KE GOOGLE SHEETS (1 BATCH POST)
+ * SIMPAN NILAI KE GOOGLE SHEETS & KUNCI TAB SETELAH TERSIMPAN
  */
 async function saveCurrentTab() {
   onWaktuCommit();
   const d = getCurrentTeamData();
   const tab = state.activeTab;
+
+  if (isWaktuUnset(d.waktu)) {
+    focusWaktuInput();
+    showToast("⚠️ Waktu tampil masih 00:00! Isi waktu tampil dulu sebelum menyimpan.");
+    return;
+  }
 
   if (tab.startsWith("pbb_")) {
     const j = tab.split("_")[1];
@@ -2252,19 +2449,21 @@ async function saveCurrentTab() {
       });
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || "Gagal menyimpan ke Google Sheets");
-      showToast("✅ " + json.message);
+      showToast("✅ " + json.message + " (Form terkunci — klik Ubah Nilai jika ingin mengedit)");
     } else {
-      showToast(`✅ Tersimpan di Mode Lokal → No. ${d.no.padStart(2, "0")} (${tab.toUpperCase()})`);
+      showToast(`✅ Tersimpan → No. ${d.no.padStart(2, "0")} (${tab.toUpperCase()}) • Klik Ubah Nilai untuk mengedit`);
     }
 
     d.savedTabs[tab] = true;
+    if (!d.editingTabs) d.editingTabs = {};
+    d.editingTabs[tab] = false;
     saveLocalDraft();
     updateTabBadges();
+    renderWorkspace();
   } catch (err) {
     showToast("❌ Gagal simpan: " + err.message);
   } finally {
     btn.disabled = false;
-    btn.innerHTML = tab === "pengurangan" ? "✓ Simpan Pengurangan" : "✓ Simpan Nilai";
   }
 }
 
@@ -2284,12 +2483,15 @@ function focusMissingRow(section, idx, label) {
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
     e.preventDefault();
-    if (state.activeTab !== "rekap") saveCurrentTab();
+    const d = getCurrentTeamData();
+    if (state.activeTab !== "rekap" && !isTabLocked(d, state.activeTab)) {
+      saveCurrentTab();
+    }
     return;
   }
 
   const active = document.activeElement;
-  if (!active || !active.classList.contains("score-pill")) return;
+  if (!active || !active.classList.contains("score-pill") || active.disabled) return;
 
   const tr = active.closest("tr");
   const col = Number(active.dataset.col);
@@ -2336,7 +2538,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3400);
 }
 
 init();
