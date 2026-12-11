@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input Nilai LKBB Paskaraksa Vol 4 — Rekap Andalan</title>
+  <style>
+    :root {
+      --navy-950: #091122;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-100: #dbeafe;
+      --blue-50:  #eff6ff;
+      --slate-50: #f8fafc;
+      --slate-100:#f1f5f9;
+      --slate-200:#e2e8f0;
+      --slate-300:#cbd5e1;
+      --slate-500:#64748b;
+      --slate-700:#334155;
+      --slate-900:#0f172a;
+
+      --k-bg: #fef2f2;
+      --k-hd: #dc2626;
+      --c-bg: #fefce8;
+      --c-hd: #d97706;
+      --b-bg: #f0fdf4;
+      --b-hd: #16a34a;
+      --sb-bg:#eff6ff;
+      --sb-hd:#1d4ed8;
+      --z-bg: #f8fafc;
+      --z-hd: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--slate-100);
+      color: var(--slate-900);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #fff;
+      padding: 10px 18px 0 18px;
+      border-bottom: 1px solid #1e293b;
+      flex-shrink: 0;
+    }
+
+    .topbar-row1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .file-switchers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .seg-btn.active {
+      background: var(--blue-600);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .api-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .api-pill:hover { background: rgba(255,255,255,0.14); }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+    .status-dot.online { background: #22c55e; }
+
+    /* ================= PARTICIPANT BAR ================= */
+    .participant-bar {
+      background: rgba(30, 58, 138, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .team-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 240px;
+    }
+    .urut-box {
+      background: var(--blue-600);
+      color: #fff;
+      border-radius: 10px;
+      padding: 5px 11px;
+      text-align: center;
+      line-height: 1.1;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+    }
+    .urut-box small {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      opacity: 0.85;
+      letter-spacing: 0.5px;
+    }
+    .urut-box strong {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .team-info-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .team-info-meta {
+      font-size: 11px;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+
+    .controls-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input, .team-select, .waktu-input {
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      padding: 0 13px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .search-input { width: 175px; }
+    .search-input::placeholder { color: #94a3b8; }
+    .team-select {
+      background: #fff;
+      color: var(--slate-900);
+      font-weight: 700;
+      min-width: 215px;
+      cursor: pointer;
+    }
+
+    .nav-pill {
+      height: 34px;
+      border-radius: 999px;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .nav-pill.back {
+      background: #fff;
+      color: var(--blue-700);
+    }
+    .nav-pill.next {
+      background: var(--blue-600);
+      color: #fff;
+      border-color: var(--blue-600);
+    }
+    .nav-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .waktu-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 2px 10px 2px 12px;
+      height: 34px;
+    }
+    .waktu-box label {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+    .waktu-input {
+      width: 66px;
+      height: 26px;
+      text-align: center;
+      background: #fff;
+      color: var(--slate-900);
+      font-weight: 800;
+      padding: 0 6px;
+    }
+    .penalty-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+    .penalty-chip.late {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    /* ================= CHROME-STYLE TABS ================= */
+    .chrome-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      overflow-x: auto;
+      padding-top: 2px;
+      scrollbar-width: none;
+    }
+    .chrome-tabs::-webkit-scrollbar { display: none; }
+
+    .chrome-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 11px 11px 0 0;
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+    .chrome-tab:hover {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+    .chrome-tab.active {
+      background: #ffffff;
+      color: var(--slate-900);
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.25);
+      color: #94a3b8;
+    }
+    .chrome-tab.active .tab-badge {
+      background: var(--slate-200);
+      color: var(--slate-700);
+    }
+    .tab-badge.saved {
+      background: #dcfce7 !important;
+      color: #15803d !important;
+    }
+    .tab-badge.draft {
+      background: #fef3c7 !important;
+      color: #b45309 !important;
+    }
+
+    /* ================= MAIN WORKSPACE ================= */
+    .workspace {
+      flex: 1;
+      overflow: auto;
+      background: #ffffff;
+      padding: 0;
+      position: relative;
+    }
+
+    .sub-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 8px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sub-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+    .score-live-pill {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Pill Action Buttons (Reference Image 1) */
+    .pill-action {
+      height: 32px;
+      border-radius: 999px;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--slate-300);
+      background: #fff;
+      color: var(--slate-700);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .pill-action:hover { background: var(--slate-50); }
+    .pill-action.vafor-zero {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+    }
+    .pill-action.vafor-zero:hover { background: #fef3c7; }
+    .pill-action.vafor-zero-all {
+      border-color: #d97706;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .pill-action.danger {
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+    .pill-action.danger:hover { background: #fef2f2; }
+
+    /* ================= MATRIX TABLE ================= */
+    .matrix-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 74px;
+    }
+
+    table.score-matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    table.score-matrix thead th {
+      position: sticky;
+      top: 49px;
+      z-index: 20;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 2px solid var(--slate-300);
+      border-right: 1px solid var(--slate-200);
+      background: #f8fafc;
+    }
+
+    table.score-matrix thead th.col-sticky-no {
+      left: 0;
+      z-index: 22;
+      width: 46px;
+      min-width: 46px;
+      text-align: center;
+    }
+    table.score-matrix thead th.col-sticky-name {
+      left: 46px;
+      z-index: 22;
+      min-width: 270px;
+      max-width: 340px;
+      text-align: left;
+      padding-left: 12px;
+      border-right: 2px solid var(--slate-300);
+    }
+
+    th.grp-0  { background: #f1f5f9 !important; color: var(--z-hd); }
+    th.grp-k  { background: #fee2e2 !important; color: #b91c1c; }
+    th.grp-c  { background: #fef3c7 !important; color: #b45309; }
+    th.grp-b  { background: #dcfce7 !important; color: #15803d; }
+    th.grp-sb { background: #dbeafe !important; color: #1d4ed8; }
+
+    tr.section-divider td {
+      background: #1e293b;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 14px;
+      letter-spacing: 0.4px;
+    }
+    tr.sub-divider td {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 14px;
+      letter-spacing: 0.4px;
+    }
+
+    table.score-matrix tbody tr.item-row td {
+      border-bottom: 1px solid var(--slate-200);
+      border-right: 1px solid rgba(226, 232, 240, 0.7);
+      padding: 6px 5px;
+      vertical-align: middle;
+    }
+    table.score-matrix tbody tr.item-row:hover td.cell-no,
+    table.score-matrix tbody tr.item-row:hover td.cell-name {
+      background: #f1f5f9;
+    }
+
+    td.cell-no {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: #fff;
+      text-align: center;
+      font-weight: 800;
+      color: var(--slate-500);
+      border-left: 4px solid #f59e0b; /* Penanda belum terisi */
+    }
+    tr.item-row.filled td.cell-no {
+      border-left-color: #16a34a; /* Hijau saat terisi */
+      color: #15803d;
+    }
+
+    td.cell-name {
+      position: sticky;
+      left: 46px;
+      z-index: 10;
+      background: #fff;
+      padding-left: 12px !important;
+      padding-right: 10px !important;
+      font-weight: 600;
+      color: var(--slate-800);
+      border-right: 2px solid var(--slate-300) !important;
+    }
+
+    td.zone-0  { background: var(--z-bg); text-align: center; }
+    td.zone-k  { background: var(--k-bg); text-align: center; }
+    td.zone-c  { background: var(--c-bg); text-align: center; }
+    td.zone-b  { background: var(--b-bg); text-align: center; }
+    td.zone-sb { background: var(--sb-bg); text-align: center; }
+
+    /* Capsule Score Pill Buttons (Reference Image 1) */
+    .score-pill {
+      min-width: 44px;
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      transition: transform 0.05s ease, background 0.06s ease, color 0.06s ease;
+    }
+    .score-pill:hover {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+      transform: translateY(-1px);
+    }
+    .score-pill:focus {
+      outline: 2px solid #38bdf8;
+      outline-offset: 1px;
+    }
+    .score-pill.selected {
+      background: var(--blue-700) !important;
+      border-color: var(--blue-700) !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.38);
+    }
+
+    /* ================= PENGURANGAN & REKAP CARDS ================= */
+    .panel-container {
+      max-width: 980px;
+      margin: 18px auto 90px auto;
+      padding: 0 16px;
+    }
+    .card-box {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-box-header {
+      background: var(--navy-900);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .penalty-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 140px 150px;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 13px;
+    }
+    .penalty-row:last-child { border-bottom: none; }
+    .penalty-rate {
+      font-size: 12px;
+      font-weight: 700;
+      color: #dc2626;
+      background: #fef2f2;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-align: center;
+    }
+    .penalty-input {
+      width: 100%;
+      height: 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-300);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      color: #dc2626;
+    }
+
+    .rekap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-card small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-top: 4px;
+    }
+    .stat-card.highlight {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      border: none;
+    }
+    .stat-card.highlight small { color: #bfdbfe; }
+    .stat-card.highlight strong { color: #fff; }
+
+    /* ================= STICKY FOOTER BAR ================= */
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--slate-300);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .progress-bar-bg {
+      width: 140px;
+      height: 8px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.15s ease;
+    }
+
+    .save-btn {
+      height: 38px;
+      border-radius: 999px;
+      padding: 0 22px;
+      border: none;
+      background: var(--blue-700);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
+    }
+    .save-btn:hover { background: #1e40af; }
+    .save-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* ================= MODAL & TOAST ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+    .modal-card h3 { margin: 0 0 8px 0; font-size: 16px; }
+    .modal-card p { margin: 0 0 12px 0; font-size: 12px; color: var(--slate-500); line-height: 1.5; }
+    .modal-input {
+      width: 100%;
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--slate-300);
+      padding: 0 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 60;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">INPUT NILAI LKBB PASKARAKSA VOL 4</div>
+          <div class="brand-sub">Matriks Cepat 0ms • Sinkron Google Sheets</div>
+        </div>
+      </div>
+
+      <div class="file-switchers">
+        <div class="seg-group" id="grpTingkat">
+          <button type="button" class="seg-btn active" data-val="SMP" onclick="setTingkat('SMP')">SMP/MTs</button>
+          <button type="button" class="seg-btn" data-val="SMA" onclick="setTingkat('SMA')">SMA/MA</button>
+        </div>
+
+        <div class="seg-group" id="grpOperator">
+          <button type="button" class="seg-btn active" data-val="GANJIL" onclick="setOperator('GANJIL')">OP. GANJIL</button>
+          <button type="button" class="seg-btn" data-val="GENAP" onclick="setOperator('GENAP')">OP. GENAP</button>
+        </div>
+
+        <button type="button" class="api-pill" onclick="openApiModal()">
+          <span class="status-dot" id="apiDot"></span>
+          <span id="apiLabel">Mode Lokal (Klik Set URL GAS)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PARTICIPANT & WAKTU BAR -->
+    <div class="participant-bar">
+      <div class="team-badge-wrap">
+        <div class="urut-box">
+          <small>URUT</small>
+          <strong id="dispUrut">01</strong>
+        </div>
+        <div>
+          <div class="team-info-title" id="dispTeamName">SMPN 14 MADIUN B</div>
+          <div class="team-info-meta" id="dispTeamMeta">File Aktif: 01.INPUT GANJIL SMP/MTs • Status: 0/6 Juri Tersimpan</div>
+        </div>
+      </div>
+
+      <div class="controls-wrap">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Filter nama / no..." oninput="filterTeams()" />
+        <select class="team-select" id="teamSelect" onchange="selectTeam(this.value)"></select>
+        <button type="button" class="nav-pill back" id="btnBack" onclick="stepTeam(-1)">← Back</button>
+        <button type="button" class="nav-pill next" id="btnNext" onclick="stepTeam(1)">Next →</button>
+
+        <div class="waktu-box">
+          <label for="waktuInput">WAKTU (MAX 9:30)</label>
+          <input type="text" class="waktu-input" id="waktuInput" value="0:00" placeholder="8:45" onchange="onWaktuChange()" />
+          <span class="penalty-chip" id="penaltyChip">Aman (0)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHROME-STYLE JUDGE TABS -->
+    <nav class="chrome-tabs" id="chromeTabs">
+      <button type="button" class="chrome-tab active" data-tab="pbb_1" onclick="switchTab('pbb_1')">
+        PBB &amp; Danton • J1 <span class="tab-badge" id="badge_pbb_1">•</span>
+      </button>
+      <button type="button" class="chrome-tab" data-tab="pbb_2" onclick="switchTab('pbb_2')">
+        PBB &amp; Danton • J2 <span class="tab-badge" id="badge_pbb_2">•</span>
+      </button>
+      <button type="button" class="chrome-tab" data-tab="pbb_3" onclick="switchTab('pbb_3')">
+        PBB &amp; Danton • J3 <span class="tab-badge" id="badge_pbb_3">•</span>
+      </button>
+      <button type="button" class="chrome-tab" data-tab="vafor_1" onclick="switchTab('vafor_1')">
+        Vafor • J1 <span class="tab-badge" id="badge_vafor_1">•</span>
+      </button>
+      <button type="button" class="chrome-tab" data-tab="vafor_2" onclick="switchTab('vafor_2')">
+        Vafor • J2 <span class="tab-badge" id="badge_vafor_2">•</span>
+      </button>
+      <button type="button" class="chrome-tab" data-tab="kostum_1" onclick="switchTab('kostum_1')">
+        Kostum • J1 <span class="tab-badge" id="badge_kostum_1">•</span>
+      </button>
+      <button type="button" class="chrome-tab" data-tab="pengurangan" onclick="switchTab('pengurangan')">
+        Pengurangan (Opsional) <span class="tab-badge" id="badge_pengurangan">-</span>
+      </button>
+      <button type="button" class="chrome-tab" data-tab="rekap" onclick="switchTab('rekap')">
+        📊 Rekap Nilai <span class="tab-badge" id="badge_rekap">0/6</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace" id="workspace"></main>
+
+  <!-- STICKY FOOTER -->
+  <footer class="footer-bar" id="footerBar">
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <span id="progressText">Terisi: 0 / 34 item</span>
+    </div>
+
+    <div class="sub-actions">
+      <button type="button" class="pill-action danger" id="btnResetTab" onclick="resetCurrentTab()">✕ Reset Tab Ini</button>
+      <button type="button" class="save-btn" id="btnSave" onclick="saveCurrentTab()">✓ Simpan Nilai</button>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL KONFIGURASI URL GAS -->
+<div class="modal-backdrop" id="apiModal">
+  <div class="modal-card">
+    <h3>Hubungkan ke Google Apps Script (Web App URL)</h3>
+    <p>
+      Tempel URL deployment Web App dari Google Apps Script (akhiran <code>/exec</code>).
+      URL tersimpan otomatis di browser ini dan langsung menyinkronkan nilai ke Google Sheets.
+    </p>
+    <input type="url" class="modal-input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/...../exec" />
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button type="button" class="pill-action" onclick="closeApiModal()">Batal</button>
+      <button type="button" class="save-btn" style="height:34px;" onclick="saveGasUrl()">Simpan &amp; Muat Data</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/**
+ * ============================================================================
+ * KONFIGURASI UTAMA (BISA DIISI LANGSUNG DI SINI SEBELUM DEPLOY KE GITHUB/VERCEL)
+ * ============================================================================
+ */
+const DEFAULT_GAS_URL = ""; // Tempel URL Web App GAS (/exec) di sini agar otomatis aktif di semua perangkat
+
+/**
+ * RUBRIK PATOKAN RESMI DARI FILE: FORM LKBB PASKARAKSA
+ * - PBB: 29 materi (Max 1260 / Juri) -> K(2), C(3), B(3), SB(1) + opsi 0
+ * - DANTON: 5 materi (Max 140 / Juri) -> K(2), C(3), B(3), SB(1) + opsi 0
+ * - VARIASI: 10 materi (Max 150 / Juri) -> Perbaiki(1), Tingkatkan(2), Penampilan Baik(2), Terbaik(1) + opsi 0
+ * - FORMASI: 13 materi (Max 200 / Juri) -> Perbaiki(1), Tingkatkan(2), Penampilan Baik(2), Terbaik(1) + opsi 0
+ * - KOSTUM: 15 materi (Max 90 / Juri) -> K(1), C(2), B(2), SB(1)
+ */
+const RUBRIK = {
+  PBB: [
+    { no: 1,  nama: "Berkumpul (Bersaf)",                        k: [18, 23], c: [29, 34, 39], b: [45, 50, 55], sb: [61] },
+    { no: 2,  nama: "Sikap sempurna",                            k: [5, 7],   c: [10, 12, 14], b: [17, 19, 21], sb: [24] },
+    { no: 3,  nama: "Hormat",                                    k: [9, 11],  c: [14, 16, 18], b: [21, 23, 25], sb: [28] },
+    { no: 4,  nama: "Hitung",                                    k: [7, 9],   c: [12, 14, 16], b: [19, 21, 23], sb: [26] },
+    { no: 5,  nama: "Parade periksa kerapian (Istirahat biasa)", k: [17, 22], c: [28, 33, 38], b: [44, 49, 54], sb: [60] },
+    { no: 6,  nama: "Setengah lengan lencang kanan",             k: [11, 14], c: [18, 21, 24], b: [28, 31, 34], sb: [38] },
+    { no: 7,  nama: "Lencang kanan",                             k: [11, 14], c: [18, 21, 24], b: [28, 31, 34], sb: [38] },
+    { no: 8,  nama: "3 Langkah ke kanan",                        k: [9, 12],  c: [16, 19, 22], b: [26, 29, 32], sb: [36] },
+    { no: 9,  nama: "3 Langkah ke belakang",                     k: [12, 15], c: [19, 22, 25], b: [29, 32, 35], sb: [39] },
+    { no: 10, nama: "3 Langkah ke kiri",                         k: [9, 12],  c: [16, 19, 22], b: [26, 29, 32], sb: [36] },
+    { no: 11, nama: "3 Langkah ke depan",                        k: [11, 14], c: [18, 21, 24], b: [28, 31, 34], sb: [38] },
+    { no: 12, nama: "Balik kanan",                               k: [13, 15], c: [18, 20, 22], b: [25, 27, 29], sb: [32] },
+    { no: 13, nama: "Jalan di tempat",                           k: [8, 11],  c: [15, 18, 21], b: [25, 28, 31], sb: [35] },
+    { no: 14, nama: "Hadap kiri henti",                          k: [7, 10],  c: [14, 17, 20], b: [24, 27, 30], sb: [34] },
+    { no: 15, nama: "Lencang depan",                             k: [9, 11],  c: [14, 16, 18], b: [21, 23, 25], sb: [28] },
+    { no: 16, nama: "Langkah biasa",                             k: [15, 18], c: [22, 25, 28], b: [32, 35, 38], sb: [42] },
+    { no: 17, nama: "Ganti langkah",                             k: [12, 16], c: [21, 25, 29], b: [34, 38, 42], sb: [47] },
+    { no: 18, nama: "Belok kanan",                               k: [15, 19], c: [24, 28, 32], b: [37, 41, 45], sb: [50] },
+    { no: 19, nama: "Tiap-tiap banjar 2x belok kanan",           k: [19, 23], c: [28, 32, 36], b: [41, 45, 49], sb: [54] },
+    { no: 20, nama: "Belok kiri",                                k: [15, 19], c: [24, 28, 32], b: [37, 41, 45], sb: [50] },
+    { no: 21, nama: "Langkah tegap",                             k: [15, 18], c: [22, 25, 28], b: [32, 35, 38], sb: [42] },
+    { no: 22, nama: "Hormat kanan",                              k: [21, 25], c: [30, 34, 38], b: [43, 47, 51], sb: [56] },
+    { no: 23, nama: "2x Belok kiri (Langkah biasa)",             k: [20, 24], c: [29, 33, 37], b: [42, 46, 50], sb: [55] },
+    { no: 24, nama: "Langkah perlahan",                          k: [14, 18], c: [23, 27, 31], b: [36, 40, 44], sb: [49] },
+    { no: 25, nama: "Tiap-tiap banjar 2x belok kiri",            k: [19, 23], c: [28, 32, 36], b: [41, 45, 49], sb: [54] },
+    { no: 26, nama: "Langkah lari",                              k: [23, 27], c: [32, 36, 40], b: [45, 49, 53], sb: [58] },
+    { no: 27, nama: "2x Belok kanan (Langkah biasa)",            k: [20, 24], c: [29, 33, 37], b: [42, 46, 50], sb: [55] },
+    { no: 28, nama: "Hadap kiri henti",                          k: [5, 8],   c: [12, 15, 18], b: [22, 25, 28], sb: [32] },
+    { no: 29, nama: "Bubar",                                     k: [20, 25], c: [31, 36, 41], b: [47, 52, 57], sb: [63] }
+  ],
+  DANTON: [
+    { no: 1, nama: "Sikap",                           k: [6, 8],   c: [11, 13, 15], b: [18, 20, 22], sb: [25] },
+    { no: 2, nama: "Kelantangan/Kejelasan Suara",     k: [6, 8],   c: [11, 13, 15], b: [18, 20, 22], sb: [25] },
+    { no: 3, nama: "Artikulasi & Intonasi",           k: [10, 12], c: [15, 17, 19], b: [22, 24, 26], sb: [29] },
+    { no: 4, nama: "Penguasaan Materi",               k: [12, 14], c: [17, 19, 21], b: [24, 26, 28], sb: [31] },
+    { no: 5, nama: "Penguasaan Lapangan dan Pasukan", k: [11, 13], c: [16, 18, 20], b: [23, 25, 27], sb: [30] }
+  ],
+  VARIASI: [
+    { no: 1,  nama: "Opening",                                             k: [11], c: [12, 13], b: [15, 16], sb: [18] },
+    { no: 2,  nama: "Dinamika gerakan",                                    k: [9],  c: [10, 11], b: [13, 14], sb: [16] },
+    { no: 3,  nama: "Ragam gerakan",                                       k: [8],  c: [9, 10],  b: [11, 12], sb: [13] },
+    { no: 4,  nama: "Volume / eksplorasi lapangan",                        k: [6],  c: [7, 8],   b: [9, 10],  sb: [11] },
+    { no: 5,  nama: "Unsur PBB",                                           k: [9],  c: [10, 11], b: [13, 14], sb: [16] },
+    { no: 6,  nama: "Kerapihan barisan",                                   k: [9],  c: [10, 11], b: [12, 13], sb: [14] },
+    { no: 7,  nama: "Kekompakan dan detail gerakan",                       k: [9],  c: [10, 11], b: [13, 14], sb: [16] },
+    { no: 8,  nama: "Estetika dan kesesuaian gerakan",                     k: [9],  c: [10, 11], b: [12, 13], sb: [14] },
+    { no: 9,  nama: "Kreativitas (tema, konsep gerakan, dan alur cerita)", k: [13], c: [14, 15], b: [17, 18], sb: [20] },
+    { no: 10, nama: "Ekspresi (pembawaan dan penjiwaan)",                  k: [7],  c: [8, 9],   b: [10, 11], sb: [12] }
+  ],
+  FORMASI: [
+    { no: 1,  nama: "Dinamika struktur (buka formasi)",                    k: [9],  c: [10, 11], b: [13, 14], sb: [16] },
+    { no: 2,  nama: "Ragam gerakan (buka formasi)",                        k: [8],  c: [9, 10],  b: [11, 12], sb: [13] },
+    { no: 3,  nama: "Bentuk akhir formasi",                                k: [11], c: [12, 13], b: [15, 16], sb: [18] },
+    { no: 4,  nama: "Pesan yang disampaikan",                              k: [9],  c: [10, 11], b: [12, 13], sb: [14] },
+    { no: 5,  nama: "Dinamika struktur (tutup formasi)",                   k: [9],  c: [10, 11], b: [13, 14], sb: [16] },
+    { no: 6,  nama: "Ragam gerakan (tutup formasi)",                       k: [8],  c: [9, 10],  b: [11, 12], sb: [13] },
+    { no: 7,  nama: "Unsur PBB",                                           k: [9],  c: [10, 11], b: [13, 14], sb: [16] },
+    { no: 8,  nama: "Kerapihan barisan",                                   k: [9],  c: [10, 11], b: [12, 13], sb: [14] },
+    { no: 9,  nama: "Kekompakan & detail gerakan",                         k: [9],  c: [10, 11], b: [13, 14], sb: [16] },
+    { no: 10, nama: "Estetika dan kesesuaian gerakan",                     k: [9],  c: [10, 11], b: [12, 13], sb: [14] },
+    { no: 11, nama: "Kreativitas (tema, konsep gerakan, dan alur cerita)", k: [13], c: [14, 15], b: [17, 18], sb: [20] },
+    { no: 12, nama: "Ekspresi (pembawaan dan penjiwaan)",                  k: [7],  c: [8, 9],   b: [10, 11], sb: [12] },
+    { no: 13, nama: "Ending celebration",                                  k: [11], c: [12, 13], b: [15, 16], sb: [18] }
+  ],
+  KOSTUM: [
+    { no: 1,  group: "TUTUP KEPALA",                 nama: "Kesesuaian gender / konsep" },
+    { no: 2,  group: "TUTUP KEPALA",                 nama: "Keselarasan penutup kepala dan kostum" },
+    { no: 3,  group: "BAJU / CELANA / ROK",          nama: "Kesesuaian bahan, model baju dan model celana" },
+    { no: 4,  group: "BAJU / CELANA / ROK",          nama: "Body fitting / ukuran baju" },
+    { no: 5,  group: "BAJU / CELANA / ROK",          nama: "Cutting" },
+    { no: 6,  group: "BAJU / CELANA / ROK",          nama: "Desain kostum" },
+    { no: 7,  group: "BAJU / CELANA / ROK",          nama: "Keselarasan kostum dan konsep tema" },
+    { no: 8,  group: "BAJU / CELANA / ROK",          nama: "Keselarasan warna / paduan warna" },
+    { no: 9,  group: "BAJU / CELANA / ROK",          nama: "Kharisma pembawaan kostum" },
+    { no: 10, group: "BAJU / CELANA / ROK",          nama: "Kesopanan" },
+    { no: 11, group: "KREATIVITAS KOSTUM & ATRIBUT", nama: "Kesesuaian ukuran sepatu" },
+    { no: 12, group: "KREATIVITAS KOSTUM & ATRIBUT", nama: "Kesesuaian atribut dengan desain kostum" },
+    { no: 13, group: "KREATIVITAS KOSTUM & ATRIBUT", nama: "Kerapian dan kebersihan" },
+    { no: 14, group: "KREATIVITAS KOSTUM & ATRIBUT", nama: "Kekuatan atribut dan kostum" },
+    { no: 15, group: "KREATIVITAS KOSTUM & ATRIBUT", nama: "All Perform" }
+  ],
+  PENGURANGAN_UMUM: [
+    { no: 1, nama: "Berkas administrasi tidak lengkap", rate: "-50",  preset: -50 },
+    { no: 2, nama: "Tidak mengumpulkan trashbag",       rate: "-20",  preset: -20 },
+    { no: 3, nama: "Merusak fasilitas",                 rate: "-100", preset: -100 }
+  ],
+  PENGURANGAN_PERINGKAT: [
+    { no: 1, nama: "Terlambat registrasi / check in",                       rate: "-10 / menit", preset: -10 },
+    { no: 2, nama: "Tidak mengikuti apel",                                  rate: "-50",         preset: -50 },
+    { no: 3, nama: "Tidak di DP 1 setelah 3x pemanggilan tampil terakhir",  rate: "-100",        preset: -100 },
+    { no: 4, nama: "Melebihi waktu tampil (Otomatis dari Waktu > 9:30)",    rate: "-5 / detik",  isTime: true },
+    { no: 5, nama: "Pasukan tidak lengkap saat tampil",                     rate: "-50 / orang", preset: -50 },
+    { no: 6, nama: "Menginjak / melewati garis batas arena",                rate: "-10 / orang", preset: -10 },
+    { no: 7, nama: "Pemalsuan anggota pasukan",                             rate: "Diskualifikasi", isDiskualifikasi: true }
+  ]
+};
+
+/**
+ * STATE APLIKASI
+ */
+const state = {
+  gasUrl: localStorage.getItem("PASKARAKSA_GAS_URL") || DEFAULT_GAS_URL,
+  tingkat: "SMP",
+  operator: "GANJIL",
+  activeTab: "pbb_1",
+  participants: [],
+  filteredParticipants: [],
+  activeNo: "1",
+  teamCache: {} // key -> { [no]: teamData }
+};
+
+function getFileKey() {
+  return `${state.tingkat}_${state.operator}`;
+}
+
+function getFileLabel() {
+  const numMap = {
+    "SMP_GANJIL": "01.INPUT GANJIL SMP/MTs",
+    "SMP_GENAP":  "02.INPUT GENAP SMP/MTs",
+    "SMA_GANJIL": "03.INPUT GANJIL SMA/MA",
+    "SMA_GENAP":  "04.INPUT GENAP SMA/MA"
+  };
+  return numMap[getFileKey()] || getFileKey();
+}
+
+function createEmptyTeamData(no, namaTim) {
+  return {
+    no: String(no),
+    namaTim: namaTim || `Peserta No. ${no}`,
+    waktu: "0:00",
+    pbb_1: Array(29).fill(null),
+    pbb_2: Array(29).fill(null),
+    pbb_3: Array(29).fill(null),
+    danton_1: Array(5).fill(null),
+    danton_2: Array(5).fill(null),
+    danton_3: Array(5).fill(null),
+    vafor_1: { variasi: Array(10).fill(null), formasi: Array(13).fill(null) },
+    vafor_2: { variasi: Array(10).fill(null), formasi: Array(13).fill(null) },
+    kostum_1: Array(15).fill(null),
+    penguranganUmum: ["", "", ""],
+    penguranganPeringkat: ["", "", "", "", "", "", ""],
+    savedTabs: {}
+  };
+}
+
+function getDemoParticipants(key) {
+  const isGanjil = key.endsWith("GANJIL");
+  const isSmp = key.startsWith("SMP");
+  const sampleNames = isSmp
+    ? ["SMPN 14 MADIUN B", "SMPN 1 MEJAYAN", "SMPN 14 MADIUN A", "SMPN 2 CARUBAN", "MTsN 1 MADIUN", "SMPN 1 GEGER"]
+    : ["SMAN 1 MEJAYAN", "SMKN 1 GEGER", "SMAN 2 MADIUN", "MAN 2 MADIUN", "SMKN 1 WONOASRI", "SMAN 1 DOLOPO"];
+  return sampleNames.map((nama, idx) => ({
+    no: String(isGanjil ? idx * 2 + 1 : idx * 2 + 2),
+    namaTim: nama,
+    waktu: "0:00",
+    status: {}
+  }));
+}
+
+function getCurrentTeamData() {
+  const fk = getFileKey();
+  if (!state.teamCache[fk]) state.teamCache[fk] = {};
+  if (!state.teamCache[fk][state.activeNo]) {
+    const found = state.participants.find(p => p.no === state.activeNo);
+    const base = createEmptyTeamData(state.activeNo, found ? found.namaTim : "");
+    // Cek draf lokal jika ada
+    const draftRaw = localStorage.getItem(`DRAFT_${fk}_${state.activeNo}`);
+    if (draftRaw) {
+      try { Object.assign(base, JSON.parse(draftRaw)); } catch (e) {}
+    }
+    state.teamCache[fk][state.activeNo] = base;
+  }
+  return state.teamCache[fk][state.activeNo];
+}
+
+function saveLocalDraft() {
+  const fk = getFileKey();
+  const data = getCurrentTeamData();
+  localStorage.setItem(`DRAFT_${fk}_${state.activeNo}`, JSON.stringify(data));
+}
+
+/**
+ * INISIALISASI & KONEKSI GAS
+ */
+async function init() {
+  updateApiStatusBadge();
+  await loadParticipantsForFile();
+}
+
+function updateApiStatusBadge() {
+  const dot = document.getElementById("apiDot");
+  const lbl = document.getElementById("apiLabel");
+  if (state.gasUrl) {
+    dot.classList.add("online");
+    lbl.textContent = "Terhubung Google Sheets";
+  } else {
+    dot.classList.remove("online");
+    lbl.textContent = "Mode Lokal (Klik Set URL GAS)";
+  }
+}
+
+function openApiModal() {
+  document.getElementById("gasUrlInput").value = state.gasUrl || "";
+  document.getElementById("apiModal").classList.add("open");
+}
+
+function closeApiModal() {
+  document.getElementById("apiModal").classList.remove("open");
+}
+
+async function saveGasUrl() {
+  const val = document.getElementById("gasUrlInput").value.trim();
+  state.gasUrl = val;
+  localStorage.setItem("PASKARAKSA_GAS_URL", val);
+  updateApiStatusBadge();
+  closeApiModal();
+  state.teamCache = {};
+  await loadParticipantsForFile();
+  showToast(val ? "✅ URL GAS tersimpan & memuat daftar tim..." : "ℹ️ Beralih ke Mode Lokal.");
+}
+
+async function setTingkat(t) {
+  if (state.tingkat === t) return;
+  state.tingkat = t;
+  document.querySelectorAll("#grpTingkat .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === t));
+  await loadParticipantsForFile();
+}
+
+async function setOperator(op) {
+  if (state.operator === op) return;
+  state.operator = op;
+  document.querySelectorAll("#grpOperator .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === op));
+  await loadParticipantsForFile();
+}
+
+async function loadParticipantsForFile() {
+  const fk = getFileKey();
+  document.getElementById("searchInput").value = "";
+
+  if (state.gasUrl) {
+    try {
+      const res = await fetch(`${state.gasUrl}?action=getParticipants&key=${encodeURIComponent(fk)}`);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || "Gagal memuat peserta");
+      state.participants = json.participants || [];
+    } catch (err) {
+      showToast("⚠️ Gagal konek GAS: " + err.message + " (Pakai daftar lokal)");
+      state.participants = getDemoParticipants(fk);
+    }
+  } else {
+    state.participants = getDemoParticipants(fk);
+  }
+
+  state.filteredParticipants = [...state.participants];
+  if (state.filteredParticipants.length > 0) {
+    state.activeNo = state.filteredParticipants[0].no;
+  }
+  renderTeamDropdown();
+  await selectTeam(state.activeNo);
+}
+
+function filterTeams() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  state.filteredParticipants = state.participants.filter(p =>
+    p.no.toLowerCase().includes(q) || p.namaTim.toLowerCase().includes(q)
+  );
+  renderTeamDropdown();
+}
+
+function renderTeamDropdown() {
+  const sel = document.getElementById("teamSelect");
+  if (state.filteredParticipants.length === 0) {
+    sel.innerHTML = `<option value="">-- Tidak ada tim cocok --</option>`;
+    return;
+  }
+  sel.innerHTML = state.filteredParticipants.map(p => {
+    const padNo = p.no.padStart(2, "0");
+    return `<option value="${p.no}" ${p.no === state.activeNo ? "selected" : ""}>No. Urut ${padNo} — ${p.namaTim}</option>`;
+  }).join("");
+}
+
+async function selectTeam(no) {
+  if (!no) return;
+  state.activeNo = String(no);
+  const fk = getFileKey();
+
+  if (state.gasUrl) {
+    try {
+      const res = await fetch(`${state.gasUrl}?action=getTeamData&key=${encodeURIComponent(fk)}&no=${encodeURIComponent(state.activeNo)}`);
+      const json = await res.json();
+      if (json.ok && json.data) {
+        const d = json.data;
+        d.savedTabs = {
+          pbb_1: d.pbb_1.every(v => v !== null) && d.danton_1.every(v => v !== null),
+          pbb_2: d.pbb_2.every(v => v !== null) && d.danton_2.every(v => v !== null),
+          pbb_3: d.pbb_3.every(v => v !== null) && d.danton_3.every(v => v !== null),
+          vafor_1: d.vafor_1.variasi.every(v => v !== null) && d.vafor_1.formasi.every(v => v !== null),
+          vafor_2: d.vafor_2.variasi.every(v => v !== null) && d.vafor_2.formasi.every(v => v !== null),
+          kostum_1: d.kostum_1.every(v => v !== null)
+        };
+        if (!state.teamCache[fk]) state.teamCache[fk] = {};
+        state.teamCache[fk][state.activeNo] = d;
+      }
+    } catch (err) {
+      showToast("⚠️ Gagal membaca sheet tim: " + err.message);
+    }
+  }
+
+  updateTopParticipantHeader();
+  updateTabBadges();
+  renderWorkspace();
+}
+
+function stepTeam(delta) {
+  const idx = state.filteredParticipants.findIndex(p => p.no === state.activeNo);
+  const nextIdx = idx + delta;
+  if (nextIdx >= 0 && nextIdx < state.filteredParticipants.length) {
+    const targetNo = state.filteredParticipants[nextIdx].no;
+    document.getElementById("teamSelect").value = targetNo;
+    selectTeam(targetNo);
+  }
+}
+
+function updateTopParticipantHeader() {
+  const d = getCurrentTeamData();
+  document.getElementById("dispUrut").textContent = d.no.padStart(2, "0");
+  document.getElementById("dispTeamName").textContent = d.namaTim;
+  document.getElementById("waktuInput").value = d.waktu || "0:00";
+
+  const idx = state.filteredParticipants.findIndex(p => p.no === state.activeNo);
+  document.getElementById("btnBack").disabled = idx <= 0;
+  document.getElementById("btnNext").disabled = idx < 0 || idx >= state.filteredParticipants.length - 1;
+
+  updateWaktuPenaltyDisplay();
+  updateSavedCountMeta();
+}
+
+function updateSavedCountMeta() {
+  const d = getCurrentTeamData();
+  const keys = ["pbb_1", "pbb_2", "pbb_3", "vafor_1", "vafor_2", "kostum_1"];
+  const savedCount = keys.filter(k => d.savedTabs && d.savedTabs[k]).length;
+  document.getElementById("dispTeamMeta").textContent =
+    `File Aktif: ${getFileLabel()} • Status Rekap: ${savedCount} / 6 Juri Tersimpan`;
+  document.getElementById("badge_rekap").textContent = `${savedCount}/6`;
+}
+
+/**
+ * WAKTU TAMPIL & OTOMATIS DENDA -5 POIN / DETIK (> 9:30)
+ */
+function calcTimePenalty(waktuStr) {
+  const clean = String(waktuStr || "0:00").trim().replace(".", ":");
+  const m = clean.match(/^(\d{1,2}):(\d{1,2})$/);
+  if (!m) return { valid: false, formatted: "0:00", excess: 0, penalty: 0 };
+  const min = parseInt(m[1], 10);
+  const sec = parseInt(m[2], 10);
+  if (sec >= 60) return { valid: false, formatted: "0:00", excess: 0, penalty: 0 };
+  const totalSec = min * 60 + sec;
+  const maxSec = 9 * 60 + 30;
+  const excess = totalSec > maxSec ? totalSec - maxSec : 0;
+  return {
+    valid: true,
+    formatted: `${min}:${sec < 10 ? "0" + sec : sec}`,
+    excess,
+    penalty: excess * -5
+  };
+}
+
+function onWaktuChange() {
+  const inp = document.getElementById("waktuInput");
+  const d = getCurrentTeamData();
+  const res = calcTimePenalty(inp.value);
+  if (!res.valid) {
+    showToast("❌ Format waktu salah! Gunakan contoh 8:45 atau 9:30.");
+    inp.value = d.waktu || "0:00";
+    return;
+  }
+  inp.value = res.formatted;
+  d.waktu = res.formatted;
+  d.penguranganPeringkat[3] = res.penalty === 0 ? "" : res.penalty;
+  saveLocalDraft();
+  updateWaktuPenaltyDisplay();
+  if (state.activeTab === "pengurangan" || state.activeTab === "rekap") {
+    renderWorkspace();
+  }
+}
+
+function updateWaktuPenaltyDisplay() {
+  const d = getCurrentTeamData();
+  const res = calcTimePenalty(d.waktu);
+  const chip = document.getElementById("penaltyChip");
+  if (res.excess > 0) {
+    chip.classList.add("late");
+    chip.textContent = `+${res.excess} dtk (${res.penalty})`;
+  } else {
+    chip.classList.remove("late");
+    chip.textContent = "Aman (0)";
+  }
+}
+
+/**
+ * PERPINDAHAN TAB & STATUS BADGE
+ */
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  document.querySelectorAll(".chrome-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabId);
+  });
+  renderWorkspace();
+}
+
+function updateTabBadges() {
+  const d = getCurrentTeamData();
+  const keys = ["pbb_1", "pbb_2", "pbb_3", "vafor_1", "vafor_2", "kostum_1"];
+  keys.forEach(k => {
+    const el = document.getElementById("badge_" + k);
+    if (!el) return;
+    const isSaved = d.savedTabs && d.savedTabs[k];
+    const hasAny = countFilledForTab(d, k) > 0;
+    el.className = "tab-badge" + (isSaved ? " saved" : (hasAny ? " draft" : ""));
+    el.textContent = isSaved ? "✓" : (hasAny ? "•" : "-");
+  });
+
+  const hasPenalty = d.penguranganUmum.some(v => v !== "" && v !== null) ||
+                     d.penguranganPeringkat.some(v => v !== "" && v !== null);
+  const penBadge = document.getElementById("badge_pengurangan");
+  penBadge.className = "tab-badge" + (hasPenalty ? " draft" : "");
+  penBadge.textContent = hasPenalty ? "!" : "-";
+  updateSavedCountMeta();
+}
+
+function countFilledForTab(d, tab) {
+  if (tab.startsWith("pbb_")) {
+    const j = tab.split("_")[1];
+    return d[`pbb_${j}`].filter(v => v !== null).length + d[`danton_${j}`].filter(v => v !== null).length;
+  }
+  if (tab.startsWith("vafor_")) {
+    const j = tab.split("_")[1];
+    return d[`vafor_${j}`].variasi.filter(v => v !== null).length + d[`vafor_${j}`].formasi.filter(v => v !== null).length;
+  }
+  if (tab === "kostum_1") {
+    return d.kostum_1.filter(v => v !== null).length;
+  }
+  return 0;
+}
+
+/**
+ * RENDER WORKSPACE BERDASARKAN TAB AKTIF
+ */
+function renderWorkspace() {
+  const ws = document.getElementById("workspace");
+  const footer = document.getElementById("footerBar");
+  const tab = state.activeTab;
+
+  if (tab === "rekap") {
+    footer.style.display = "none";
+    ws.innerHTML = renderRekapView();
+    return;
+  }
+
+  footer.style.display = "flex";
+
+  if (tab === "pengurangan") {
+    ws.innerHTML = renderPenguranganView();
+    document.getElementById("progressFill").style.width = "100%";
+    document.getElementById("progressText").textContent = "Opsional — Tidak wajib diisi";
+    document.getElementById("btnResetTab").style.display = "inline-flex";
+    document.getElementById("btnSave").innerHTML = "✓ Simpan Pengurangan";
+    return;
+  }
+
+  document.getElementById("btnResetTab").style.display = "inline-flex";
+  document.getElementById("btnSave").innerHTML = "✓ Simpan Nilai";
+
+  if (tab.startsWith("pbb_")) {
+    ws.innerHTML = renderPbbDantonMatrix(tab.split("_")[1]);
+  } else if (tab.startsWith("vafor_")) {
+    ws.innerHTML = renderVaforMatrix(tab.split("_")[1]);
+  } else if (tab === "kostum_1") {
+    ws.innerHTML = renderKostumMatrix();
+  }
+
+  updateFooterProgress();
+}
+
+function renderPbbDantonMatrix(juri) {
+  const d = getCurrentTeamData();
+  const pbbVals = d[`pbb_${juri}`];
+  const dantonVals = d[`danton_${juri}`];
+  const totalSkor = [...pbbVals, ...dantonVals].reduce((a, b) => a + (Number(b) || 0), 0);
+
+  let html = `
+    <div class="sub-toolbar">
+      <div class="sub-info">
+        <span>FORM PBB &amp; DANTON — JURI ${juri}</span>
+        <span class="score-live-pill" id="liveTotalPill">Total Juri ${juri}: ${totalSkor} / 1400</span>
+      </div>
+      <div class="sub-actions">
+        <span style="font-size:11px; color:#64748b;">Tips: Gunakan panah ← ↑ → ↓ &amp; Enter untuk input cepat</span>
+      </div>
+    </div>
+    <div class="matrix-wrap">
+      <table class="score-matrix">
+        <thead>
+          <tr>
+            <th class="col-sticky-no">NO</th>
+            <th class="col-sticky-name">MATERI PENILAIAN (PBB &amp; DANTON)</th>
+            <th class="grp-0">0</th>
+            <th class="grp-k" colspan="2">K (KURANG)</th>
+            <th class="grp-c" colspan="3">C (CUKUP)</th>
+            <th class="grp-b" colspan="3">B (BAIK)</th>
+            <th class="grp-sb">SB</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-divider"><td colspan="12">A. MATERI PBB (29 GERAKAN • MAX 1260)</td></tr>
+  `;
+
+  RUBRIK.PBB.forEach((item, idx) => {
+    html += buildMatrixRowHtml("PBB", idx, item.no, item.nama, pbbVals[idx], [
+      { zone: "zone-0",  vals: [0] },
+      { zone: "zone-k",  vals: item.k },
+      { zone: "zone-c",  vals: item.c },
+      { zone: "zone-b",  vals: item.b },
+      { zone: "zone-sb", vals: item.sb }
+    ]);
+  });
+
+  html += `<tr class="section-divider"><td colspan="12">B. MATERI DANTON (5 ASPEK • MAX 140)</td></tr>`;
+
+  RUBRIK.DANTON.forEach((item, idx) => {
+    html += buildMatrixRowHtml("DANTON", idx, item.no, item.nama, dantonVals[idx], [
+      { zone: "zone-0",  vals: [0] },
+      { zone: "zone-k",  vals: item.k },
+      { zone: "zone-c",  vals: item.c },
+      { zone: "zone-b",  vals: item.b },
+      { zone: "zone-sb", vals: item.sb }
+    ]);
+  });
+
+  html += `</tbody></table></div>`;
+  return html;
+}
+
+function renderVaforMatrix(juri) {
+  const d = getCurrentTeamData();
+  const vf = d[`vafor_${juri}`];
+  const totalSkor = [...vf.variasi, ...vf.formasi].reduce((a, b) => a + (Number(b) || 0), 0);
+
+  let html = `
+    <div class="sub-toolbar">
+      <div class="sub-info">
+        <span>FORM VARIASI &amp; FORMASI — JURI ${juri}</span>
+        <span class="score-live-pill" id="liveTotalPill">Total Vafor Juri ${juri}: ${totalSkor} / 350</span>
+      </div>
+      <div class="sub-actions">
+        <button type="button" class="pill-action vafor-zero" onclick="applyTanpaVafor(false)">
+          ⚡ Tanpa Vafor (Isi 0 Juri ${juri})
+        </button>
+        <button type="button" class="pill-action vafor-zero-all" onclick="applyTanpaVafor(true)">
+          ⚡ Tanpa Vafor (Juri 1 &amp; 2 = 0)
+        </button>
+      </div>
+    </div>
+    <div class="matrix-wrap">
+      <table class="score-matrix">
+        <thead>
+          <tr>
+            <th class="col-sticky-no">NO</th>
+            <th class="col-sticky-name">KRITERIA PENILAIAN VARIASI &amp; FORMASI</th>
+            <th class="grp-0">0</th>
+            <th class="grp-k">PERBAIKI</th>
+            <th class="grp-c" colspan="2">TINGKATKAN</th>
+            <th class="grp-b" colspan="2">PENAMPILAN BAIK</th>
+            <th class="grp-sb">TERBAIK</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-divider"><td colspan="9">C. MATERI VARIASI (10 KRITERIA • MAX 150)</td></tr>
+  `;
+
+  RUBRIK.VARIASI.forEach((item, idx) => {
+    html += buildMatrixRowHtml("VARIASI", idx, item.no, item.nama, vf.variasi[idx], [
+      { zone: "zone-0",  vals: [0] },
+      { zone: "zone-k",  vals: item.k },
+      { zone: "zone-c",  vals: item.c },
+      { zone: "zone-b",  vals: item.b },
+      { zone: "zone-sb", vals: item.sb }
+    ]);
+  });
+
+  html += `<tr class="section-divider"><td colspan="9">D. MATERI FORMASI (13 KRITERIA • MAX 200)</td></tr>`;
+
+  RUBRIK.FORMASI.forEach((item, idx) => {
+    html += buildMatrixRowHtml("FORMASI", idx, item.no, item.nama, vf.formasi[idx], [
+      { zone: "zone-0",  vals: [0] },
+      { zone: "zone-k",  vals: item.k },
+      { zone: "zone-c",  vals: item.c },
+      { zone: "zone-b",  vals: item.b },
+      { zone: "zone-sb", vals: item.sb }
+    ]);
+  });
+
+  html += `</tbody></table></div>`;
+  return html;
+}
+
+function renderKostumMatrix() {
+  const d = getCurrentTeamData();
+  const vals = d.kostum_1;
+  const totalSkor = vals.reduce((a, b) => a + (Number(b) || 0), 0);
+
+  let html = `
+    <div class="sub-toolbar">
+      <div class="sub-info">
+        <span>FORM PENILAIAN KOSTUM — JURI 1 (TUNGGAL)</span>
+        <span class="score-live-pill" id="liveTotalPill">Total Kostum: ${totalSkor} / 90</span>
+      </div>
+      <div class="sub-actions">
+        <span style="font-size:11px; color:#64748b;">Skala: K (1) • C (2–3) • B (4–5) • SB (6)</span>
+      </div>
+    </div>
+    <div class="matrix-wrap">
+      <table class="score-matrix">
+        <thead>
+          <tr>
+            <th class="col-sticky-no">NO</th>
+            <th class="col-sticky-name">ASPEK PENILAIAN KOSTUM</th>
+            <th class="grp-k">K</th>
+            <th class="grp-c" colspan="2">C</th>
+            <th class="grp-b" colspan="2">B</th>
+            <th class="grp-sb">SB</th>
+          </tr>
+        </thead>
+        <tbody>
+  `;
+
+  let lastGroup = "";
+  RUBRIK.KOSTUM.forEach((item, idx) => {
+    if (item.group !== lastGroup) {
+      lastGroup = item.group;
+      html += `<tr class="sub-divider"><td colspan="8">${item.group}</td></tr>`;
+    }
+    html += buildMatrixRowHtml("KOSTUM", idx, item.no, item.nama, vals[idx], [
+      { zone: "zone-k",  vals: [1] },
+      { zone: "zone-c",  vals: [2, 3] },
+      { zone: "zone-b",  vals: [4, 5] },
+      { zone: "zone-sb", vals: [6] }
+    ]);
+  });
+
+  html += `</tbody></table></div>`;
+  return html;
+}
+
+function buildMatrixRowHtml(section, idx, no, nama, selectedVal, groups) {
+  const isFilled = selectedVal !== null && selectedVal !== undefined;
+  let cellsHtml = "";
+  let btnIndex = 0;
+
+  groups.forEach(g => {
+    g.vals.forEach(v => {
+      const activeClass = (isFilled && Number(selectedVal) === v) ? " selected" : "";
+      cellsHtml += `
+        <td class="${g.zone}">
+          <button type="button"
+                  class="score-pill${activeClass}"
+                  data-sec="${section}"
+                  data-idx="${idx}"
+                  data-col="${btnIndex}"
+                  onclick="pickScore('${section}', ${idx}, ${v}, this)">${v}</button>
+        </td>`;
+      btnIndex++;
+    });
+  });
+
+  return `
+    <tr class="item-row${isFilled ? " filled" : ""}" id="row_${section}_${idx}">
+      <td class="cell-no">${no}</td>
+      <td class="cell-name">${nama}</td>
+      ${cellsHtml}
+    </tr>`;
+}
+
+function renderPenguranganView() {
+  const d = getCurrentTeamData();
+  const timeRes = calcTimePenalty(d.waktu);
+
+  let html = `
+    <div class="panel-container">
+      <div class="card-box">
+        <div class="card-box-header">
+          <span>G. PENGURANGAN KEJUARAAN UMUM (OPSIONAL)</span>
+          <span style="font-size:11px; color:#93c5fd;">Kosongkan jika tidak ada pelanggaran</span>
+        </div>
+  `;
+
+  RUBRIK.PENGURANGAN_UMUM.forEach((item, idx) => {
+    const val = d.penguranganUmum[idx] ?? "";
+    html += `
+      <div class="penalty-row">
+        <strong>${item.no}.</strong>
+        <span>${item.nama}</span>
+        <span class="penalty-rate">${item.rate}</span>
+        <div style="display:flex; gap:5px;">
+          <input type="number" class="penalty-input" value="${val}" placeholder="0"
+                 onchange="updatePenalty('UMUM', ${idx}, this.value)" />
+          <button type="button" class="pill-action" style="padding:0 10px;" title="Isi ${item.preset}"
+                  onclick="togglePresetPenalty('UMUM', ${idx}, ${item.preset})">${item.preset}</button>
+        </div>
+      </div>`;
+  });
+
+  html += `</div><div class="card-box">
+      <div class="card-box-header">
+        <span>G. PENGURANGAN KEJUARAAN PERINGKAT (OPSIONAL)</span>
+        <span style="font-size:11px; color:#93c5fd;">Denda waktu terhitung otomatis</span>
+      </div>`;
+
+  RUBRIK.PENGURANGAN_PERINGKAT.forEach((item, idx) => {
+    const val = d.penguranganPeringkat[idx] ?? "";
+    if (item.isTime) {
+      const autoStr = timeRes.penalty === 0 ? "0 (Aman)" : `${timeRes.penalty} (+${timeRes.excess} dtk)`;
+      html += `
+        <div class="penalty-row" style="background:#f8fafc;">
+          <strong>${item.no}.</strong>
+          <span>${item.nama}</span>
+          <span class="penalty-rate">${item.rate}</span>
+          <input type="text" class="penalty-input" value="${autoStr}" readonly style="background:#f1f5f9;" />
+        </div>`;
+    } else if (item.isDiskualifikasi) {
+      const isDisk = String(val).toUpperCase() === "DISKUALIFIKASI";
+      html += `
+        <div class="penalty-row">
+          <strong>${item.no}.</strong>
+          <span>${item.nama}</span>
+          <span class="penalty-rate">${item.rate}</span>
+          <button type="button" class="pill-action ${isDisk ? "danger" : ""}" style="justify-content:center;"
+                  onclick="toggleDiskualifikasi(${idx})">
+            ${isDisk ? "⛔ DISKUALIFIKASI" : "Normal (Klik jika Disk)"}
+          </button>
+        </div>`;
+    } else {
+      html += `
+        <div class="penalty-row">
+          <strong>${item.no}.</strong>
+          <span>${item.nama}</span>
+          <span class="penalty-rate">${item.rate}</span>
+          <div style="display:flex; gap:5px;">
+            <input type="number" class="penalty-input" value="${val}" placeholder="0"
+                   onchange="updatePenalty('PERINGKAT', ${idx}, this.value)" />
+            <button type="button" class="pill-action" style="padding:0 10px;"
+                    onclick="togglePresetPenalty('PERINGKAT', ${idx}, ${item.preset})">${item.preset}</button>
+          </div>
+        </div>`;
+    }
+  });
+
+  html += `</div></div>`;
+  return html;
+}
+
+function renderRekapView() {
+  const d = getCurrentTeamData();
+  const sum = arr => arr.reduce((a, b) => a + (Number(b) || 0), 0);
+
+  const pbb1 = sum(d.pbb_1), pbb2 = sum(d.pbb_2), pbb3 = sum(d.pbb_3);
+  const dan1 = sum(d.danton_1), dan2 = sum(d.danton_2), dan3 = sum(d.danton_3);
+  const var1 = sum(d.vafor_1.variasi), var2 = sum(d.vafor_2.variasi);
+  const for1 = sum(d.vafor_1.formasi), for2 = sum(d.vafor_2.formasi);
+  const kos1 = sum(d.kostum_1);
+
+  const timeRes = calcTimePenalty(d.waktu);
+  const minUmum = d.penguranganUmum.reduce((a, b) => a + (Number(b) || 0), 0);
+  const minPeringkatLain = d.penguranganPeringkat.reduce((a, b, idx) => {
+    if (idx === 3 || isNaN(Number(b))) return a;
+    return a + Number(b);
+  }, 0);
+  const totalMinPeringkat = minPeringkatLain + timeRes.penalty;
+
+  const totalPbb = pbb1 + pbb2 + pbb3;
+  const totalDanton = dan1 + dan2 + dan3;
+  const nilaiPeringkat = totalPbb + totalDanton + totalMinPeringkat;
+  const nilaiUmum = nilaiPeringkat + var1 + var2 + for1 + for2 + kos1 + minUmum;
+
+  return `
+    <div class="panel-container">
+      <div class="rekap-grid">
+        <div class="stat-card">
+          <small>Total PBB (3 Juri)</small>
+          <strong>${totalPbb}</strong>
+        </div>
+        <div class="stat-card">
+          <small>Total Danton (3 Juri)</small>
+          <strong>${totalDanton}</strong>
+        </div>
+        <div class="stat-card highlight">
+          <small>Nilai Juara Peringkat</small>
+          <strong>${nilaiPeringkat}</strong>
+        </div>
+        <div class="stat-card highlight">
+          <small>Nilai Juara Umum</small>
+          <strong>${nilaiUmum}</strong>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-box-header">
+          <span>RINCIAN PEROLEHAN NILAI — ${d.namaTim} (NO. ${d.no})</span>
+          <span>Waktu Tampil: ${d.waktu}</span>
+        </div>
+        <div class="penalty-row"><span>A.</span><span>PBB (Juri 1: ${pbb1} | Juri 2: ${pbb2} | Juri 3: ${pbb3})</span><span>Max 3780</span><strong>${totalPbb}</strong></div>
+        <div class="penalty-row"><span>B.</span><span>Danton (Juri 1: ${dan1} | Juri 2: ${dan2} | Juri 3: ${dan3})</span><span>Max 420</span><strong>${totalDanton}</strong></div>
+        <div class="penalty-row"><span>C.</span><span>Variasi (Juri 1: ${var1} | Juri 2: ${var2})</span><span>Max 300</span><strong>${var1 + var2}</strong></div>
+        <div class="penalty-row"><span>D.</span><span>Formasi (Juri 1: ${for1} | Juri 2: ${for2})</span><span>Max 400</span><strong>${for1 + for2}</strong></div>
+        <div class="penalty-row"><span>E.</span><span>Kostum (Juri 1 Tunggal)</span><span>Max 90</span><strong>${kos1}</strong></div>
+        <div class="penalty-row"><span>G1.</span><span>Pengurangan Juara Peringkat (termasuk waktu ${timeRes.penalty})</span><span>Min Peringkat</span><strong style="color:#dc2626;">${totalMinPeringkat}</strong></div>
+        <div class="penalty-row"><span>G2.</span><span>Pengurangan Juara Umum</span><span>Min Umum</span><strong style="color:#dc2626;">${minUmum}</strong></div>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * INTERAKSI KLIK 0ms & KEYBOARD NAVIGATION
+ */
+function pickScore(section, idx, value, btnEl) {
+  const d = getCurrentTeamData();
+  const tab = state.activeTab;
+
+  if (tab.startsWith("pbb_")) {
+    const j = tab.split("_")[1];
+    if (section === "PBB") d[`pbb_${j}`][idx] = value;
+    if (section === "DANTON") d[`danton_${j}`][idx] = value;
+  } else if (tab.startsWith("vafor_")) {
+    const j = tab.split("_")[1];
+    if (section === "VARIASI") d[`vafor_${j}`].variasi[idx] = value;
+    if (section === "FORMASI") d[`vafor_${j}`].formasi[idx] = value;
+  } else if (tab === "kostum_1") {
+    d.kostum_1[idx] = value;
+  }
+
+  d.savedTabs[tab] = false;
+  saveLocalDraft();
+
+  // Update DOM langsung 0ms tanpa re-render seluruh tabel
+  const tr = document.getElementById(`row_${section}_${idx}`);
+  if (tr) {
+    tr.classList.add("filled");
+    tr.querySelectorAll(".score-pill").forEach(b => b.classList.remove("selected"));
+  }
+  if (btnEl) btnEl.classList.add("selected");
+
+  updateLivePillAndFooter();
+  updateTabBadges();
+}
+
+function updateLivePillAndFooter() {
+  const d = getCurrentTeamData();
+  const tab = state.activeTab;
+  const pill = document.getElementById("liveTotalPill");
+  if (pill) {
+    if (tab.startsWith("pbb_")) {
+      const j = tab.split("_")[1];
+      const tot = [...d[`pbb_${j}`], ...d[`danton_${j}`]].reduce((a, b) => a + (Number(b) || 0), 0);
+      pill.textContent = `Total Juri ${j}: ${tot} / 1400`;
+    } else if (tab.startsWith("vafor_")) {
+      const j = tab.split("_")[1];
+      const tot = [...d[`vafor_${j}`].variasi, ...d[`vafor_${j}`].formasi].reduce((a, b) => a + (Number(b) || 0), 0);
+      pill.textContent = `Total Vafor Juri ${j}: ${tot} / 350`;
+    } else if (tab === "kostum_1") {
+      const tot = d.kostum_1.reduce((a, b) => a + (Number(b) || 0), 0);
+      pill.textContent = `Total Kostum: ${tot} / 90`;
+    }
+  }
+  updateFooterProgress();
+}
+
+function updateFooterProgress() {
+  const d = getCurrentTeamData();
+  const tab = state.activeTab;
+  let total = 0;
+  if (tab.startsWith("pbb_")) total = 34;
+  else if (tab.startsWith("vafor_")) total = 23;
+  else if (tab === "kostum_1") total = 15;
+  else return;
+
+  const filled = countFilledForTab(d, tab);
+  const pct = Math.round((filled / total) * 100);
+  document.getElementById("progressFill").style.width = `${pct}%`;
+  document.getElementById("progressText").textContent =
+    filled === total ? `✅ Lengkap (${filled} / ${total} item) — Siap Simpan`
+                     : `Terisi: ${filled} / ${total} item (${total - filled} belum diisi)`;
+}
+
+/**
+ * TOMBOL KHUSUS: TANPA VAFOR (LANGSUNG TERISI 0 SEMUA)
+ */
+function applyTanpaVafor(bothJudges) {
+  const d = getCurrentTeamData();
+  const targets = bothJudges ? ["1", "2"] : [state.activeTab.split("_")[1]];
+
+  targets.forEach(j => {
+    d[`vafor_${j}`].variasi = Array(10).fill(0);
+    d[`vafor_${j}`].formasi = Array(13).fill(0);
+    d.savedTabs[`vafor_${j}`] = false;
+  });
+
+  saveLocalDraft();
+  updateTabBadges();
+  renderWorkspace();
+  showToast(bothJudges
+    ? "⚡ Tanpa Vafor: Nilai Juri 1 & Juri 2 diisi 0 semua!"
+    : `⚡ Tanpa Vafor: Nilai Juri ${targets[0]} diisi 0 semua!`);
+}
+
+function resetCurrentTab() {
+  const d = getCurrentTeamData();
+  const tab = state.activeTab;
+  if (tab.startsWith("pbb_")) {
+    const j = tab.split("_")[1];
+    d[`pbb_${j}`] = Array(29).fill(null);
+    d[`danton_${j}`] = Array(5).fill(null);
+  } else if (tab.startsWith("vafor_")) {
+    const j = tab.split("_")[1];
+    d[`vafor_${j}`] = { variasi: Array(10).fill(null), formasi: Array(13).fill(null) };
+  } else if (tab === "kostum_1") {
+    d.kostum_1 = Array(15).fill(null);
+  } else if (tab === "pengurangan") {
+    d.penguranganUmum = ["", "", ""];
+    const timeRes = calcTimePenalty(d.waktu);
+    d.penguranganPeringkat = ["", "", "", timeRes.penalty === 0 ? "" : timeRes.penalty, "", "", ""];
+  }
+  d.savedTabs[tab] = false;
+  saveLocalDraft();
+  updateTabBadges();
+  renderWorkspace();
+  showToast("🔄 Isian pada tab ini telah di-reset.");
+}
+
+function updatePenalty(type, idx, rawVal) {
+  const d = getCurrentTeamData();
+  const num = rawVal === "" ? "" : -Math.abs(Number(rawVal));
+  if (type === "UMUM") d.penguranganUmum[idx] = num === 0 ? "" : num;
+  else d.penguranganPeringkat[idx] = num === 0 ? "" : num;
+  saveLocalDraft();
+  updateTabBadges();
+}
+
+function togglePresetPenalty(type, idx, preset) {
+  const d = getCurrentTeamData();
+  const arr = type === "UMUM" ? d.penguranganUmum : d.penguranganPeringkat;
+  arr[idx] = (Number(arr[idx]) === preset) ? "" : preset;
+  saveLocalDraft();
+  updateTabBadges();
+  renderWorkspace();
+}
+
+function toggleDiskualifikasi(idx) {
+  const d = getCurrentTeamData();
+  const cur = String(d.penguranganPeringkat[idx] || "").toUpperCase();
+  d.penguranganPeringkat[idx] = cur === "DISKUALIFIKASI" ? "" : "DISKUALIFIKASI";
+  saveLocalDraft();
+  updateTabBadges();
+  renderWorkspace();
+}
+
+/**
+ * SIMPAN NILAI KE GOOGLE SHEETS (1 BATCH POST)
+ */
+async function saveCurrentTab() {
+  const d = getCurrentTeamData();
+  const tab = state.activeTab;
+
+  // Validasi kelengkapan wajib untuk PBB-Danton, Vafor, dan Kostum (Pengurangan TIDAK wajib)
+  if (tab.startsWith("pbb_")) {
+    const j = tab.split("_")[1];
+    const missPbb = d[`pbb_${j}`].findIndex(v => v === null);
+    if (missPbb !== -1) {
+      focusMissingRow("PBB", missPbb, `PBB No.${missPbb + 1} (${RUBRIK.PBB[missPbb].nama})`);
+      return;
+    }
+    const missDan = d[`danton_${j}`].findIndex(v => v === null);
+    if (missDan !== -1) {
+      focusMissingRow("DANTON", missDan, `Danton No.${missDan + 1} (${RUBRIK.DANTON[missDan].nama})`);
+      return;
+    }
+  } else if (tab.startsWith("vafor_")) {
+    const j = tab.split("_")[1];
+    const missVar = d[`vafor_${j}`].variasi.findIndex(v => v === null);
+    if (missVar !== -1) {
+      focusMissingRow("VARIASI", missVar, `Variasi No.${missVar + 1} (${RUBRIK.VARIASI[missVar].nama})`);
+      return;
+    }
+    const missFor = d[`vafor_${j}`].formasi.findIndex(v => v === null);
+    if (missFor !== -1) {
+      focusMissingRow("FORMASI", missFor, `Formasi No.${missFor + 1} (${RUBRIK.FORMASI[missFor].nama})`);
+      return;
+    }
+  } else if (tab === "kostum_1") {
+    const missKos = d.kostum_1.findIndex(v => v === null);
+    if (missKos !== -1) {
+      focusMissingRow("KOSTUM", missKos, `Kostum No.${missKos + 1} (${RUBRIK.KOSTUM[missKos].nama})`);
+      return;
+    }
+  }
+
+  const btn = document.getElementById("btnSave");
+  btn.disabled = true;
+  btn.textContent = "⏳ Menyimpan...";
+
+  const payload = {
+    action: "saveTab",
+    key: getFileKey(),
+    no: d.no,
+    tab: tab,
+    waktu: d.waktu
+  };
+
+  if (tab.startsWith("pbb_")) {
+    const j = tab.split("_")[1];
+    payload.pbb = d[`pbb_${j}`];
+    payload.danton = d[`danton_${j}`];
+  } else if (tab.startsWith("vafor_")) {
+    const j = tab.split("_")[1];
+    payload.variasi = d[`vafor_${j}`].variasi;
+    payload.formasi = d[`vafor_${j}`].formasi;
+  } else if (tab === "kostum_1") {
+    payload.kostum = d.kostum_1;
+  } else if (tab === "pengurangan") {
+    payload.penguranganUmum = d.penguranganUmum;
+    payload.penguranganPeringkat = d.penguranganPeringkat;
+  }
+
+  try {
+    if (state.gasUrl) {
+      const res = await fetch(state.gasUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || "Gagal menyimpan ke Google Sheets");
+      showToast("✅ " + json.message);
+    } else {
+      showToast(`✅ Tersimpan di Mode Lokal → No. ${d.no} (${tab.toUpperCase()})`);
+    }
+
+    d.savedTabs[tab] = true;
+    saveLocalDraft();
+    updateTabBadges();
+  } catch (err) {
+    showToast("❌ Gagal simpan: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = tab === "pengurangan" ? "✓ Simpan Pengurangan" : "✓ Simpan Nilai";
+  }
+}
+
+function focusMissingRow(section, idx, label) {
+  const tr = document.getElementById(`row_${section}_${idx}`);
+  if (tr) {
+    tr.scrollIntoView({ behavior: "smooth", block: "center" });
+    const firstBtn = tr.querySelector(".score-pill");
+    if (firstBtn) firstBtn.focus();
+  }
+  showToast(`⚠️ Belum lengkap! Isi dulu: ${label}`);
+}
+
+/**
+ * NAVIGASI KEYBOARD (PANAH & CTRL+S)
+ */
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+    e.preventDefault();
+    if (state.activeTab !== "rekap") saveCurrentTab();
+    return;
+  }
+
+  const active = document.activeElement;
+  if (!active || !active.classList.contains("score-pill")) return;
+
+  const tr = active.closest("tr");
+  const col = Number(active.dataset.col);
+
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    const next = tr.querySelector(`.score-pill[data-col="${col + 1}"]`);
+    if (next) next.focus();
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    const prev = tr.querySelector(`.score-pill[data-col="${col - 1}"]`);
+    if (prev) prev.focus();
+  } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const allRows = Array.from(document.querySelectorAll("tr.item-row"));
+    const rIdx = allRows.indexOf(tr);
+    const targetRow = allRows[rIdx + (e.key === "ArrowDown" ? 1 : -1)];
+    if (targetRow) {
+      const targetBtn = targetRow.querySelector(`.score-pill[data-col="${col}"]`) || targetRow.querySelector(".score-pill");
+      if (targetBtn) targetBtn.focus();
+    }
+  }
+});
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+init();
+</script>
+</body>
+</html>
